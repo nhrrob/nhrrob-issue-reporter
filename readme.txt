@@ -15,6 +15,8 @@ Your client says "the button doesn't work". Which button, on which page, in whic
 
 It is self-hosted: feedback and screenshots stay on your site, and nothing goes to a third party until you send an issue to GitHub yourself.
 
+Why I built it and how I use it on my own blog: [NHR Issue Reporter: report plugin issues to GitHub](https://nazmulrobin.com/blog/nhr-issue-reporter-report-plugin-issues-to-github/).
+
 ### Client feedback and UAT
 - **A Report button for the people you choose:** a "Report an issue" item in the admin bar, on the site's pages and on every dashboard screen, and a floating Feedback button on the site. Choose the roles under Settings → Client widget. Visitors never see it.
 - **Mark the screenshot:** box, arrow, freehand, text, and blur for anything private. The screenshot is taken in the browser.
