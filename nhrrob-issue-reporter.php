@@ -1,6 +1,7 @@
 <?php
 /**
  * Plugin Name: NHR Issue Reporter – Client Feedback & Bug Reports
+ * Plugin URI: https://github.com/nhrrob/nhrrob-issue-reporter
  * Description: Client feedback and bug reports for WordPress: a Report button with screenshot markup, an Inbox, and issues sent to GitHub.
  * Author: Nazmul Hasan Robin
  * Author URI: https://profiles.wordpress.org/nhrrob/
