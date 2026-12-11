@@ -2,7 +2,7 @@
 
 Slug `nhrrob-issue-reporter` · display name "NHR Issue Reporter" · menu label **Report Issue** (Tools → Report Issue; never "NHR" in the UI).
 
-Public repository, version 0.x, prepared for WordPress.org on 2026-11-23 (the zip is built as described under "Releases"). `.ai/PRD.md` holds the scope, what is planned, what was left out on purpose, and what stays free: read it before proposing a feature. `.ai/DESIGN.md` and `docs/design/` hold the "Aurora" design: a design change updates both in the same pull request. `docs/DECISIONS.md` says why the tools, checks, dependencies and rules are the way they are, and what undoing each would take: read it before changing one. `docs/notes/` has a dated note per working session.
+Public repository, version 0.x, prepared for WordPress.org on 2026-11-23 (the zip is built as described under "Releases"). `.ai/PRD.md` holds the scope, what is planned, what was left out on purpose, and what stays free: read it before proposing a feature. `.ai/DESIGN.md` and `docs/design/` hold the "Aurora" design: a design change updates both in the same pull request. `docs/DECISIONS.md` says why the tools, checks, dependencies and rules are the way they are, and what undoing each would take: read it before changing one. `docs/NOTES.md` has a section per working day, newest first.
 
 **This repository is public.** Pricing, competitor research, positioning and the paid add-on's plan live in the private nhrrob/nhrrob-issue-reporter-pro (`docs/`); read them there and never copy them into this repository, its issues or its pull requests.
 

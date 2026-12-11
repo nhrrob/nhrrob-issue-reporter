@@ -1,20 +1,41 @@
-# 2026-11-23: the Aurora redesign (0.4.0)
+# Notes
 
-## Where things stood
+What was done and what is left open, one section per day, newest first.
+
+## 2026-12-03
+
+- `readme.txt` and `README.md` link the blog post about the plugin, now live: https://nazmulrobin.com/blog/nhr-issue-reporter-report-plugin-issues-to-github/. The WordPress.org listing gets the line with the next release or `trunk` push.
+
+## 2026-11-25
+
+- 0.6.1: adopted the NHR UI contract (shared `--nhr-*` tokens with the old values as fallback, `nhr-app` class, `window.nhrUi.theme`, `nhr_admin_parent_menu`). The screen looks the same when nothing sets them.
+
+## 2026-11-24
+
+### Release on a tag
+
+- The tag push now also makes the GitHub release (a second job in
+  `deploy-on-pushing-a-new-tag.yml`), so a release is only `git tag` and
+  `git push` of the tag. Robin's request, the same in every plugin.
+
+## 2026-11-23
+
+the Aurora redesign (0.4.0)
+
+### Where things stood
 
 0.3.0 was released on 2026-11-11. #15 (redesign with mockups), #16 (search
-and filters), #17 (Pro PRD), #18 (market check) and #19 (WordPress.org) were
-open.
+and filters) and #19 (WordPress.org) were open, with two issues since
+moved to a private repository.
 
-## What was done
+### What was done
 
 - **Design** (#15): on the design canvas the first options reused the
   older plugins' shell and were rejected as basic; the owner chose
   **Aurora** from three premium looks, with its dark variant as dark mode. All screens were drawn in it, including the planned
   UAT widget and Inbox. The files are in `docs/design/`.
-- **Market check and plan for a paid add-on** (#17, #18): done in a private
-  repository. The widget, annotation and Inbox are free elsewhere, so they
-  come to this plugin.
+- The widget, annotation and Inbox are free in other plugins, so they come
+  to this plugin.
 - **0.4.0**: the app rebuilt in Aurora, light and dark: shell, New report,
   Sent and Settings, with the filters and search of #16 (not yet in the
   abilities). Checked in a browser on the dev site in light, dark and at
@@ -31,7 +52,7 @@ open.
 - **0.4.1**: the site's name under "Report Issue" in the sidebar instead of
   "This site"; the banner's card centred; screenshots taken again.
 
-## Left open
+### Left open
 
 - `get-state` taking `state` and `search` (#16's last part).
 - The UAT widget and Inbox, and type/severity labels (`.ai/PRD.md`,
@@ -41,25 +62,24 @@ open.
 - Submit the zip on WordPress.org, then set the `SVN_USERNAME` and
   `SVN_PASSWORD` secrets once it is approved.
 
-## Later: the UAT direction
+### Later: the UAT direction
 
 - The owner asked for a "Connect GitHub" button, a clearer token link, and a
-  listing that matches the Marker.io plan (button on every page including
-  wp-admin, Teamwork and Jira, multisite).
+  listing for UAT (button on every page including wp-admin, other trackers,
+  multisite).
 - Opened #24 (Connect GitHub by device flow, pre-filled token link), #25
   (Report button on every page and in the admin bar, markup, Inbox) and #26
   (reposition the listing once #25 ships), through the live plugin.
 - "This site" under the title is the live 0.4.0; #23 (0.4.1) fixes it.
 
-## Later: made public
+### Later: made public
 
-- The repository was made public. Pricing, competitor research, positioning
-  and the paid add-on's plan were taken out of `.ai/PRD.md`, `.ai/DESIGN.md`,
+- The repository was made public. Business notes were taken out of `.ai/PRD.md`, `.ai/DESIGN.md`,
   `docs/DECISIONS.md`, this note and `docs/design/README.md`; they are in the
   private repository, and #17 and #18 were moved there. Old commits still
   have the earlier wording.
 
-## Later: 0.5.0, every free feature
+### Later: 0.5.0, every free feature
 
 - Built #24 (Connect GitHub by device flow with the "NHR Issue Reporter"
   OAuth App, client ID `Ov23liJiAf3ChO15S5pG`; the pre-filled token link),
@@ -77,18 +97,18 @@ open.
   Inbox title cut words; link buttons took wp-admin's link colours.
 - Opened #29: the client ID is public in the code; how to handle misuse.
 
-## Later: WordPress.org check of 0.5.0
+### Later: WordPress.org check of 0.5.0
 
 - `/wporg-ready` and `/wp-review full` on 0.5.0. Fixed: feedback lost
   backslashes and, for people without `unfiltered_html`, text in angle
   brackets (checked with an author on the dev site); `uninstall.php` now
   deletes the `nhrrob_issue_reporter_device_*` transients; readme has an
-  Installation section; the Settings mockup no longer shows a planned paid
-  feature.
+  Installation section; the Settings mockup no longer shows a feature that
+  is not planned here.
 - The owner tested 0.5.0 on staging; the repository is made public and the
   zip goes to WordPress.org.
 
-## Later: 0.5.1
+### Later: 0.5.1
 
 - #29 decided: keep the OAuth App for now; say what GitHub's approval page
   shows (Connect screen and FAQ); a GitHub App later.
@@ -101,3 +121,35 @@ open.
 - Now 0.6.0: the Agency hub (Settings → Agency hub, `includes/Hub.php`):
   connect with a key, "Send to agency" in the Inbox, optional send as it
   arrives; signed with HMAC. Readme's External services, uninstall, tests.
+
+## 2026-11-10
+
+2026-11-10 and 11: version 0.3.0
+
+### Where things stood
+
+Version 0.2.0 was released on 2026-11-01. Seven issues were open; four of them
+(#9, #11, #12, #13) were found that day, by reporting other bugs through the
+plugin's abilities on the live blog.
+
+### What was done
+
+All seven, in one pull request as 0.3.0, one commit per issue:
+
+- #11: report and comment text is sent as typed, angle brackets included.
+- #9: the similar-issue search uses the title's meaningful words joined with
+  OR and ranks by shared words. Checked against GitHub's search first: OR
+  keeps the `repo:` and `is:open` qualifiers.
+- #6: themes, must-use plugins and other repositories can be reported to; a
+  new repository is checked with GitHub when saved.
+- #4: the Sent tab filters by repository, with counts; `get-state` takes `repo`.
+- #12: comments from the form, the Sent tab and the `comment-on-issue` ability.
+- #5: screenshots, uploaded to the media library on send, behind a tick.
+- #13: `docs/DECISIONS.md`.
+
+### Left open
+
+- No "Report issue" link on Appearance → Themes: that screen is drawn by
+  JavaScript and has no PHP filter for its links. Themes are in the form.
+- The blog requires `^0.2`, which does not take 0.3.0. Updating it means
+  changing the constraint to `^0.3` in the blog's `composer.json`.

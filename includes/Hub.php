@@ -1,7 +1,7 @@
 <?php
 /**
  * The client side of an agency hub: this site sends its feedback to the
- * agency's own WordPress site, which runs the paid add-on.
+ * agency's own WordPress site.
  *
  * @package NHRRob\IssueReporter
  */

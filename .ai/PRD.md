@@ -7,7 +7,7 @@ I run my own plugins on my own sites. When one misbehaves I notice it in the das
 ## Who it is for
 
 - **Now:** me, on my own sites, reporting on my own plugins.
-- **Since 0.5.0:** agencies and freelancers running UAT on client sites. The client marks the spot on the page, the developer gets a clean issue: the Marker.io and BugHerd job, self-hosted, straight to GitHub, without a monthly fee. The widget, annotation and an Inbox go into this free plugin (they are free elsewhere).
+- **Since 0.5.0:** agencies and freelancers running UAT on client sites. The client marks the spot on the page, the developer gets a clean issue: self-hosted, straight to GitHub. The widget, annotation and an Inbox go into this free plugin (they are free elsewhere).
 
 ## What 0.1 does
 
@@ -77,9 +77,9 @@ Drawn but not built: replying to the reviewer from the Inbox, steps as a reorder
 - A "Report issue" link on Appearance → Themes: that screen is drawn by JavaScript and has no filter for its links. Themes are reported from the form.
 - A network-wide screen on multisite; each site has its own settings and list.
 
-## Free and paid
+## No SaaS
 
-Everything above is free. A paid add-on is planned separately; it adds to this plugin through its filters and never takes a free feature away. No SaaS: whatever it connects to is called from the site's own server.
+Whatever the plugin connects to is called from the site's own server.
 
 ## Before this can be public (done 2026-11-23)
 
