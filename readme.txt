@@ -2,15 +2,19 @@
 Contributors: nhrrob
 Tags: feedback, bug report, uat, client feedback, github
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6.1
+Stable tag: 0.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Client feedback and bug reports with a marked-up screenshot, kept in WordPress and sent to GitHub when you choose.
 
 == Description ==
+
+🚀 [GitHub Repository](https://github.com/nhrrob/nhrrob-issue-reporter) – Found a bug or have a feature request? Let us know!  
+💬 [Slack Community](https://join.slack.com/t/nhrrob/shared_invite/zt-2m3nyrl1f-eKv7wwJzsiALcg0nY6~e0Q) – Got questions or just want to chat? Come hang out with us on Slack!
+
 Your client says "the button doesn't work". Which button, on which page, in which browser? NHR Issue Reporter puts a **Report an issue** button on every page of the site and the dashboard. The reviewer points at the problem on a screenshot, says what is wrong and sends it. You get the screenshot, the page, the browser, the screen size and the console errors in an Inbox in WordPress, and send it on to GitHub as a clean issue, with the WordPress, theme and plugin versions filled in.
 
 It is self-hosted: feedback and screenshots stay on your site, and nothing goes to a third party until you send an issue to GitHub yourself.
@@ -55,6 +59,7 @@ Each runs the same code as the form, as the person who is logged in. For a plugi
 - `nhrrob_issue_reporter_targets`: give a plugin or theme a `route`, so its reports go through `nhrrob_issue_reporter_pre_send` to another tracker instead of GitHub; `nhrrob_issue_reporter_issue_state` then says whether those issues are open or closed.
 
 == Installation ==
+
 1. Install the plugin from Plugins → Add New, or upload the zip, and activate it.
 2. Under **Tools → Report Issue → Settings → GitHub**, click **Connect GitHub** and enter the code on github.com. Or create a token with **Create a token on GitHub** (one permission: "Issues: Read and write") and paste it, or add it to `wp-config.php`: `define( 'NHRROB_ISSUE_REPORTER_TOKEN', 'your token' );`.
 3. Under **Settings → Repositories**, fill in the repository of each plugin or theme that does not name one itself.
@@ -63,6 +68,7 @@ Each runs the same code as the form, as the person who is logged in. For a plugi
 Only users who can activate plugins can send reports to GitHub, read the Inbox or change the settings. Developers can change that with the `nhrrob_issue_reporter_capability` filter.
 
 == External services ==
+
 This plugin connects to GitHub, a service of GitHub, Inc., only when a user who can activate plugins acts in its screen or runs one of its abilities. Feedback from the widget is stored on your site and sent nowhere until such a user sends it to GitHub.
 
 GitHub sign-in (github.com/login), when you click **Connect GitHub**:
@@ -136,6 +142,10 @@ In the plugin's `admin/src` folder. `admin/build` is made from it with `@wordpre
 7. The dark theme.
 
 == Changelog ==
+
+= 0.6.2 =
+* Security: the agency hub is reached only at a public address; a key that points at a local or private address is refused.
+* The readme links the GitHub repository and the Slack community.
 
 = 0.6.1 =
 * The settings screen can take a shared look (colours, corners, font) and a fixed light or dark theme from another NHR plugin, and keeps its own look when none is set. Developers: the `nhr_admin_parent_menu` filter moves the screen under another menu.

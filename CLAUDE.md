@@ -2,7 +2,7 @@
 
 Slug `nhrrob-issue-reporter` · display name "NHR Issue Reporter" · menu label **Report Issue** (Tools → Report Issue; never "NHR" in the UI).
 
-Public repository, version 0.x, prepared for WordPress.org on 2026-11-23 (the zip is built as described under "Releases"). `.ai/PRD.md` holds the scope, what is planned, what was left out on purpose, and what stays free: read it before proposing a feature. `.ai/DESIGN.md` and `docs/design/` hold the "Aurora" design: a design change updates both in the same pull request. `docs/DECISIONS.md` says why the tools, checks, dependencies and rules are the way they are, and what undoing each would take: read it before changing one. `docs/notes/` has a dated note per working session.
+Public repository, version 0.x. **WordPress.org status:** 0.6.2 prepared on 2026-12-12 (`wporg-prep`), not yet submitted; the zip is built as described under "Releases". `.ai/PRD.md` holds the scope, what is planned, what was left out on purpose, and what stays free: read it before proposing a feature. `.ai/DESIGN.md` and `docs/design/` hold the "Aurora" design: a design change updates both in the same pull request. `docs/DECISIONS.md` says why the tools, checks, dependencies and rules are the way they are, and what undoing each would take: read it before changing one. `docs/NOTES.md` has a section per working day, newest first.
 
 **This repository is public.** Pricing, competitor research, positioning and the paid add-on's plan live in the private nhrrob/nhrrob-issue-reporter-pro (`docs/`); read them there and never copy them into this repository, its issues or its pull requests.
 
@@ -24,7 +24,7 @@ Public repository, version 0.x, prepared for WordPress.org on 2026-11-23 (the zi
 
 ```
 nhrrob-issue-reporter.php   main class, constants; Rest always, Admin in the dashboard only
-uninstall.php               deletes the three options, the feedback and its screenshots, per site
+uninstall.php               deletes the four options, the device-code transients, the feedback and its screenshots, per site
 includes/
   Admin.php        Tools → Report Issue: mount point, enqueue, boot data, the "Report issue" plugin link
   Rest.php         the routes the app calls; text() and line() keep what was typed
@@ -36,6 +36,7 @@ includes/
   Reports.php      the list of sent reports, their state and comment counts
   Screenshots.php  upload to the media library, Markdown links, whether GitHub can reach the site
   Connect.php      "Connect GitHub": device flow start and poll, run from the server; the client ID
+  Hub.php          the agency hub, client side: connect with a pasted key, send feedback signed with the site's secret (wp_safe_remote_post)
   Feedback/Store.php   the feedback post type: create, list, update, delete, mark sent; screenshots out of the Media Library
   Feedback/Routes.php  GET and POST /feedback, POST and DELETE /feedback/<id>
   Feedback/Widget.php  who may send (can_send), the admin-bar item, the widget's scripts
@@ -49,17 +50,18 @@ tests/             PHPUnit + WP_Mock
 .github/workflows/deploy-readme-asset-on-pushing-on-trunk.yml  a push to the `trunk` branch updates only readme.txt and .wordpress-org/ on WordPress.org; as in Post Insights
 .github/workflows/plugin-check.yml  WordPress.org's Plugin Check on the zip's files, on every pull request
 docs/wporg/        icon.html and banner.html, the sources of the WordPress.org icon and banners; render.mjs (Playwright) writes them to .wordpress-org/
-.wordpress-org/    WordPress.org listing: icon, banners, screenshot-1 to 6 (captioned in readme.txt's == Screenshots ==); not shipped
+.wordpress-org/    WordPress.org listing: icon, banners, screenshot-1 to 7 (captioned in readme.txt's == Screenshots ==), blueprints/blueprint.json (Playground); not shipped
 .github/ci/smoke.php        calls every GET route inside a real WordPress, fails on any PHP notice
 ```
 
-## Stored data (three options, none autoloaded, and the feedback posts)
+## Stored data (four options, none autoloaded, and the feedback posts)
 
 | Option | Holds | Cap |
 |---|---|---|
 | `nhrrob_issue_reporter_settings` | `repos`: target key → `owner/name`, only where it differs from the header; `extra`: other repositories, rows of `label` and `repo`; `widget`: `enabled` (off by default), `roles` (administrator and editor by default), `button` | one row per target |
 | `nhrrob_issue_reporter_token` | the GitHub token, when it is not set in `wp-config.php` | one string |
 | `nhrrob_issue_reporter_reports` | sent reports, newest first: `plugin`, `repo`, `number`, `url`, `title`, `time`, `state`, `checked`, and `comments` once one was added | 100 rows |
+| `nhrrob_issue_reporter_hub` | the agency hub, once connected: `base`, `site`, `secret`, `name`, `auto` (off by default), `since` | one row |
 
 The text of a report is not stored; it lives on GitHub. Screenshots of New report are ordinary attachments in the media library.
 
@@ -122,6 +124,6 @@ Releases are made by hand, as in Post Insights; nothing is tagged on a version c
 
 The blog (`nhrrob/nazmulrobin_blog`) requires the plugin by these tags with Composer, so a release reaches it in Dependabot's next pull request.
 
-The zip holds what `.distignore` leaves in, with the production autoloader: `composer install --no-dev`, then `rsync -a --exclude-from=.distignore ./ <dir>/nhrrob-issue-reporter/` and zip that folder. It ships `admin/src` and `package.json` so the source of `admin/build` is in it. Check it with `wp plugin check <dir>/nhrrob-issue-reporter --slug=nhrrob-issue-reporter`. Nothing about Pro goes into a shipped file.
+The zip holds what `.distignore` leaves in, with the production autoloader: on an up-to-date `main`, `composer install --no-dev`, then `wp dist-archive . "<dir>" --force` (for WordPress.org, `<dir>` is `~/Work Zone/WordPress.org submissions`). It ships `admin/src` and `package.json` so the source of `admin/build` is in it. Unzip it and check it with `wp plugin check <dir>/nhrrob-issue-reporter --slug=nhrrob-issue-reporter`; before tagging, run `~/Sites/nhrrob-staging/bin/prerelease-check nhrrob-issue-reporter`. Nothing about the paid add-on goes into a shipped file.
 
 The screenshots are taken on the dev site with sample data from a temporary mu-plugin (see "Trying it locally"), at 1440px wide, light, with the dark theme as the last one. The first is the widget on a sample page, sent by an editor; scroll to the top before a full-page capture, or wp-admin's fixed bars land mid-page.

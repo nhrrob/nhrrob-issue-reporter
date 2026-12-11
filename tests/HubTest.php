@@ -28,8 +28,8 @@ class HubTest extends TestCase {
 	public function testAKeyIsAnAddressAndAToken() {
 		$token = str_repeat( 'a1', 16 );
 
-		$this->assertSame( [ 'https://agency.test/wp-json/nhrrob-issue-reporter-pro/v1/hub', $token ], Hub::parse( ' https://agency.test/wp-json/nhrrob-issue-reporter-pro/v1/hub/#' . $token . ' ' ) );
-		$this->assertSame( [ 'https://agency.test/?rest_route=/nhrrob-issue-reporter-pro/v1/hub', $token ], Hub::parse( 'https://agency.test/?rest_route=/nhrrob-issue-reporter-pro/v1/hub#' . $token ) );
+		$this->assertSame( [ 'https://agency.test/wp-json/example-hub/v1/hub', $token ], Hub::parse( ' https://agency.test/wp-json/example-hub/v1/hub/#' . $token . ' ' ) );
+		$this->assertSame( [ 'https://agency.test/?rest_route=/example-hub/v1/hub', $token ], Hub::parse( 'https://agency.test/?rest_route=/example-hub/v1/hub#' . $token ) );
 		$this->assertNull( Hub::parse( 'ftp://agency.test#' . $token ) );
 		$this->assertNull( Hub::parse( 'https://agency.test#short' ) );
 		$this->assertNull( Hub::parse( 'https://agency.test#' . $token . '<' ) );

@@ -1,7 +1,7 @@
 <?php
 /**
  * The client side of an agency hub: this site sends its feedback to the
- * agency's own WordPress site, which runs the paid add-on.
+ * agency's own WordPress site.
  *
  * @package NHRRob\IssueReporter
  */
@@ -346,7 +346,7 @@ class Hub {
 			$headers['X-NHR-Hub-Signature'] = self::sign( $time, $body, $saved['secret'] );
 		}
 
-		$response = wp_remote_post(
+		$response = wp_safe_remote_post(
 			$url,
 			[
 				'timeout' => self::TIMEOUT,

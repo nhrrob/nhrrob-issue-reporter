@@ -1,10 +1,11 @@
 <?php
 /**
  * Plugin Name: NHR Issue Reporter – Client Feedback & Bug Reports
+ * Plugin URI: https://github.com/nhrrob/nhrrob-issue-reporter
  * Description: Client feedback and bug reports for WordPress: a Report button with screenshot markup, an Inbox, and issues sent to GitHub.
  * Author: Nazmul Hasan Robin
  * Author URI: https://profiles.wordpress.org/nhrrob/
- * Version: 0.6.1
+ * Version: 0.6.2
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Text Domain: nhrrob-issue-reporter
@@ -30,7 +31,7 @@ final class NHRRob_Issue_Reporter {
 	 *
 	 * @var string
 	 */
-	const VERSION = '0.6.1';
+	const VERSION = '0.6.2';
 
 	/**
 	 * Class constructor
