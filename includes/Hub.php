@@ -346,7 +346,7 @@ class Hub {
 			$headers['X-NHR-Hub-Signature'] = self::sign( $time, $body, $saved['secret'] );
 		}
 
-		$response = wp_remote_post(
+		$response = wp_safe_remote_post(
 			$url,
 			[
 				'timeout' => self::TIMEOUT,
