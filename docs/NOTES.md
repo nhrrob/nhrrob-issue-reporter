@@ -2,6 +2,14 @@
 
 What was done and what is left open, one section per day, newest first.
 
+## 2026-12-12
+
+- NHR Social Share was approved on WordPress.org, so this plugin is next. `/wporg-ready --fix` on `main` (0.6.1), with what the reviews of Post Insights and Social Login asked about checked up front: nonces, outside requests before opt-in, logging users in, tables, SQL, readme headings, CSS outside the app.
+- Clean: no user is created or logged in, no tables, no SQL but the uninstall's prepared `DELETE`, every route behind `can_manage()` and the REST nonce (`POST /feedback` behind `can_send()`), one `$_GET` that only preselects a plugin. Outside requests happen only after the owner acts: GitHub after connecting, the hub after pasting a key, sending to it automatically off by default.
+- Fixed on `wporg-prep`: the notes are this one file (#38); the paid add-on and competitor names left the PRD, decisions, notes, `Hub.php` and its test; `Plugin URI` is back now the repository is public; the hub is reached with `wp_safe_remote_post()`; `package.json` ships in git exports too; readme links (#43), blank lines after headings (#40), tested up to 7.2; a Playground blueprint (#37); the dark-theme rules recorded (#41). Released as 0.6.2.
+- Plugin Check on the zip's files: no errors or warnings once "Tested up to" was 7.2. PHPCS, 96 unit tests, JS lint and an unchanged build pass.
+- Left open: older issues name the paid add-on or competitors (open #33, #36, #39; closed #19, #24, #25, #26). Moving them is Robin's call.
+
 ## 2026-12-03
 
 - `readme.txt` and `README.md` link the blog post about the plugin, now live: https://nazmulrobin.com/blog/nhr-issue-reporter-report-plugin-issues-to-github/. The WordPress.org listing gets the line with the next release or `trunk` push.
