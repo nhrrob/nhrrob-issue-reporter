@@ -269,7 +269,7 @@ class Rest {
 	 * @return array|\WP_Error `issues`: rows of `number`, `title` and `url`.
 	 */
 	public function similar( $request ) {
-		$plugin = Repos::resolve( $request->get_param( 'plugin' ), $request->get_param( 'repo' ) );
+		$plugin = Repos::resolve( $request->get_param( 'plugin' ), $request->get_param( 'repo' ), false );
 
 		if ( is_wp_error( $plugin ) ) {
 			return $plugin;

@@ -93,7 +93,7 @@ class Abilities {
 		];
 		$repo   = [
 			'type'        => 'string',
-			'description' => __( 'Optional: the GitHub repository ("owner/name") of a plugin, must-use plugin or theme whose `repo` is empty in get-state. It is checked with GitHub and saved in the settings, as the Repositories tab would.', 'nhrrob-issue-reporter' ),
+			'description' => __( 'Optional: the GitHub repository ("owner/name") of a plugin, must-use plugin or theme whose `repo` is empty in get-state. It is checked with GitHub. report-issue and comment-on-issue also save it in the settings, as the Repositories tab would; find-similar-issues only searches it.', 'nhrrob-issue-reporter' ),
 		];
 		$title  = [
 			'type'        => 'string',

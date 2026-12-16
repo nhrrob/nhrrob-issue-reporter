@@ -238,12 +238,12 @@ class Store {
 				'url' => $shot,
 			] : null,
 			'issue'    => $meta['issue'],
-			'hub'      => (int) $meta['hub'],
 		];
 
 		/**
 		 * One piece of feedback as the Inbox shows it. Another plugin can fill
-		 * `who` for feedback sent without a WordPress account.
+		 * `who` for feedback sent without a WordPress account, or add fields
+		 * its Inbox actions read (`nhrrobIssueReporter.inboxActions`).
 		 *
 		 * @param array    $row  The row.
 		 * @param \WP_Post $post The feedback post.
@@ -272,7 +272,6 @@ class Store {
 				'errors'   => [],
 				'shot'     => 0,
 				'issue'    => null,
-				'hub'      => 0,
 			]
 		);
 	}

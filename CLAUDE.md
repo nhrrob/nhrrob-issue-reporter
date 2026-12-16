@@ -2,16 +2,16 @@
 
 Slug `nhrrob-issue-reporter` · display name "NHR Issue Reporter" · menu label **Report Issue** (Tools → Report Issue; never "NHR" in the UI).
 
-Public repository, version 0.x. **WordPress.org status:** 0.6.2 prepared on 2026-12-12 (`wporg-prep`), not yet submitted; the zip is built as described under "Releases". `.ai/PRD.md` holds the scope, what is planned, what was left out on purpose, and what stays free: read it before proposing a feature. `.ai/DESIGN.md` and `docs/design/` hold the "Aurora" design: a design change updates both in the same pull request. `docs/DECISIONS.md` says why the tools, checks, dependencies and rules are the way they are, and what undoing each would take: read it before changing one. `docs/NOTES.md` has a section per working day, newest first.
+Public repository, version 0.x. **WordPress.org status:** 0.6.2 submitted on 2026-12-13 and pended by the review of 2026-12-16 (prefix, read-only ability, readme). 0.6.3 answers it (`wporg-review-fixes`); upload its zip, built as described under "Releases", and reply on the review thread. `.ai/PRD.md` holds the scope, what is planned, what was left out on purpose, and what stays free: read it before proposing a feature. `.ai/DESIGN.md` and `docs/design/` hold the "Aurora" design: a design change updates both in the same pull request. `docs/DECISIONS.md` says why the tools, checks, dependencies and rules are the way they are, and what undoing each would take: read it before changing one. `docs/NOTES.md` has a section per working day, newest first.
 
-**This repository is public.** Pricing, competitor research, positioning and the paid add-on's plan live in the private nhrrob/nhrrob-issue-reporter-pro (`docs/`); read them there and never copy them into this repository, its issues or its pull requests.
+**This repository is public.** Business documents (pricing, competitor research, positioning, plans) live in a private repository; never copy them into this repository, its issues or its pull requests.
 
 **Decision log rule:** a pull request that adds a tool, script, check, dependency or rule adds a row to `docs/DECISIONS.md` in the same pull request. One that reverses a decision strikes its row and adds a new one; it never deletes a row.
 
 ## Rules that are specific to this plugin
 
 1. **A report can end up in a public repository.** The environment details are versions and names only: never the site's address, a path, an option value or anything about users. Everything that is sent is shown in the form first and can be edited. The one exception is a screenshot link, which shows the site's address: it is only sent with `allowSiteAddress: true`, the tick under the screenshots, and the server refuses screenshots without it.
-2. **The token goes to `api.github.com` and nowhere else**, and never leaves the server: no REST answer and no page contains it, not even masked. The app only learns `hasToken` and `tokenInConfig`. `GitHub::request()` is the only place that sends it. `Connect::post()` calls github.com/login for "Connect GitHub" (device flow) with the public client ID and no token, and receives the token there; the device code stays in a transient on the server. Those two, and `Hub::post()` (the agency hub the owner connected, with feedback the owner sends there; never a token), are the only places that make an HTTP request.
+2. **The token goes to `api.github.com` and nowhere else**, and never leaves the server: no REST answer and no page contains it, not even masked. The app only learns `hasToken` and `tokenInConfig`. `GitHub::request()` is the only place that sends it. `Connect::post()` calls github.com/login for "Connect GitHub" (device flow) with the public client ID and no token, and receives the token there; the device code stays in a transient on the server. Those two are the only places that make an HTTP request.
 3. **A repository is always `owner/name` on github.com**, produced by `Repos::normalize()`. Nothing else may be put into an API path. A target with a `route` (from `nhrrob_issue_reporter_targets`) belongs to another plugin's tracker: it is never searched, commented on or sent at GitHub.
 4. **Nothing is sent to GitHub without the user acting.** No request to GitHub on the front end or in cron; the feedback widget only posts to this site (`POST /feedback`), and its feedback waits in the Inbox until someone who may report sends it. The user acts in the plugin's own screen, or through an ability run as them (an agent using their application password). The similar-issue search runs when the title field is left; saving a new repository in Settings checks it with GitHub; opening the app (`GET /state`) makes no outside request. The Sent tab asks for the state of open issues only, at most 10 per view and each at most every 15 minutes.
 5. **Every REST route and ability is behind `Settings::can_manage()`** (default `activate_plugins`, filter `nhrrob_issue_reporter_capability`); the routes also with the REST nonce. The one exception is `POST /feedback`, behind `Feedback\Widget::can_send()`: the widget is switched on, the person is logged in and has one of the chosen roles.
@@ -24,7 +24,7 @@ Public repository, version 0.x. **WordPress.org status:** 0.6.2 prepared on 2026
 
 ```
 nhrrob-issue-reporter.php   main class, constants; Rest always, Admin in the dashboard only
-uninstall.php               deletes the four options, the device-code transients, the feedback and its screenshots, per site
+uninstall.php               deletes the three options, the device-code transients, the feedback and its screenshots, per site
 includes/
   Admin.php        Tools → Report Issue: mount point, enqueue, boot data, the "Report issue" plugin link
   Rest.php         the routes the app calls; text() and line() keep what was typed
@@ -36,7 +36,6 @@ includes/
   Reports.php      the list of sent reports, their state and comment counts
   Screenshots.php  upload to the media library, Markdown links, whether GitHub can reach the site
   Connect.php      "Connect GitHub": device flow start and poll, run from the server; the client ID
-  Hub.php          the agency hub, client side: connect with a pasted key, send feedback signed with the site's secret (wp_safe_remote_post)
   Feedback/Store.php   the feedback post type: create, list, update, delete, mark sent; screenshots out of the Media Library
   Feedback/Routes.php  GET and POST /feedback, POST and DELETE /feedback/<id>
   Feedback/Widget.php  who may send (can_send), the admin-bar item, the widget's scripts
@@ -54,14 +53,13 @@ docs/wporg/        icon.html and banner.html, the sources of the WordPress.org i
 .github/ci/smoke.php        calls every GET route inside a real WordPress, fails on any PHP notice
 ```
 
-## Stored data (four options, none autoloaded, and the feedback posts)
+## Stored data (three options, none autoloaded, and the feedback posts)
 
 | Option | Holds | Cap |
 |---|---|---|
 | `nhrrob_issue_reporter_settings` | `repos`: target key → `owner/name`, only where it differs from the header; `extra`: other repositories, rows of `label` and `repo`; `widget`: `enabled` (off by default), `roles` (administrator and editor by default), `button` | one row per target |
 | `nhrrob_issue_reporter_token` | the GitHub token, when it is not set in `wp-config.php` | one string |
 | `nhrrob_issue_reporter_reports` | sent reports, newest first: `plugin`, `repo`, `number`, `url`, `title`, `time`, `state`, `checked`, and `comments` once one was added | 100 rows |
-| `nhrrob_issue_reporter_hub` | the agency hub, once connected: `base`, `site`, `secret`, `name`, `auto` (off by default), `since` | one row |
 
 The text of a report is not stored; it lives on GitHub. Screenshots of New report are ordinary attachments in the media library.
 
@@ -124,6 +122,6 @@ Releases are made by hand, as in Post Insights; nothing is tagged on a version c
 
 The blog (`nhrrob/nazmulrobin_blog`) requires the plugin by these tags with Composer, so a release reaches it in Dependabot's next pull request.
 
-The zip holds what `.distignore` leaves in, with the production autoloader: on an up-to-date `main`, `composer install --no-dev`, then `wp dist-archive . "<dir>" --force` (for WordPress.org, `<dir>` is `~/Work Zone/WordPress.org submissions`). It ships `admin/src` and `package.json` so the source of `admin/build` is in it. Unzip it and check it with `wp plugin check <dir>/nhrrob-issue-reporter --slug=nhrrob-issue-reporter`; before tagging, run `~/Sites/nhrrob-staging/bin/prerelease-check nhrrob-issue-reporter`. Nothing about the paid add-on goes into a shipped file.
+The zip holds what `.distignore` leaves in, with the production autoloader: on an up-to-date `main`, `composer install --no-dev`, then `wp dist-archive . "<dir>" --force` (for WordPress.org, `<dir>` is `~/Work Zone/WordPress.org submissions`). It ships `admin/src` and `package.json` so the source of `admin/build` is in it. Unzip it and check it with `wp plugin check <dir>/nhrrob-issue-reporter --slug=nhrrob-issue-reporter`; before tagging, run `~/Sites/nhrrob-staging/bin/prerelease-check nhrrob-issue-reporter`. Nothing about business plans goes into a shipped file.
 
 The screenshots are taken on the dev site with sample data from a temporary mu-plugin (see "Trying it locally"), at 1440px wide, light, with the dark theme as the last one. The first is the widget on a sample page, sent by an editor; scroll to the top before a full-page capture, or wp-admin's fixed bars land mid-page.

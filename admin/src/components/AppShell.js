@@ -10,10 +10,10 @@ import { Icon } from './ui';
 const P = 'nhrrob-issue-reporter-';
 const THEME_KEY = 'nhrrob-issue-reporter-theme';
 
-// A theme fixed for every NHR plugin by another plugin: 'light', 'dark' or
+// A theme fixed for every nhrrob plugin by another plugin: 'light', 'dark' or
 // 'system'. Anything else is ignored, and the saved choice applies.
-const FORCED = [ 'light', 'dark', 'system' ].includes( window.nhrUi?.theme )
-	? window.nhrUi.theme
+const FORCED = [ 'light', 'dark', 'system' ].includes( window.nhrrobUi?.theme )
+	? window.nhrrobUi.theme
 	: '';
 
 function remember( key, value ) {
@@ -65,6 +65,14 @@ export default function AppShell( {
 		shown = FORCED === 'system' ? '' : FORCED;
 	}
 	const isDark = shown ? shown === 'dark' : prefersDark;
+
+	// The page around the app goes dark with it (see style.scss).
+	useEffect( () => {
+		const pages = [ document.documentElement, document.body ];
+		pages.forEach( ( el ) => el.classList.toggle( P + 'dark', isDark ) );
+		return () =>
+			pages.forEach( ( el ) => el.classList.remove( P + 'dark' ) );
+	}, [ isDark ] );
 
 	let current = null;
 	groups.forEach( ( g ) =>
