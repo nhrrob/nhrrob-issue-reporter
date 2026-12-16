@@ -66,6 +66,14 @@ export default function AppShell( {
 	}
 	const isDark = shown ? shown === 'dark' : prefersDark;
 
+	// The page around the app goes dark with it (see style.scss).
+	useEffect( () => {
+		const pages = [ document.documentElement, document.body ];
+		pages.forEach( ( el ) => el.classList.toggle( P + 'dark', isDark ) );
+		return () =>
+			pages.forEach( ( el ) => el.classList.remove( P + 'dark' ) );
+	}, [ isDark ] );
+
 	let current = null;
 	groups.forEach( ( g ) =>
 		g.items.forEach( ( i ) => {

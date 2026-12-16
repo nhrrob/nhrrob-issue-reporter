@@ -169,29 +169,17 @@ $p: 'nhrrob-issue-reporter';
 
 /*
  * Dark mode covers the whole screen, not only the app: the tokens never reach
- * the app's ancestors, so the page canvas and footer are painted here.
+ * the app's ancestors, so AppShell puts this class on <html> and <body> while
+ * the app is dark, and the page canvas and footer are painted here.
  * The hex values are --ir-bg and --ir-muted of the dark theme.
  */
-html:has(.#{$p}-app[data-theme='dark']),
-html:has(.#{$p}-app[data-theme='dark']) body {
+.#{$p}-dark {
 	background: #0b0c0f;
 	color-scheme: dark;
 }
 
-html:has(.#{$p}-app[data-theme='dark']) #wpfooter {
+.#{$p}-dark #wpfooter {
 	color: #9095a3;
-}
-
-@media (prefers-color-scheme: dark) {
-	html:has(.#{$p}-app:not([data-theme='light'])),
-	html:has(.#{$p}-app:not([data-theme='light'])) body {
-		background: #0b0c0f;
-		color-scheme: dark;
-	}
-
-	html:has(.#{$p}-app:not([data-theme='light'])) #wpfooter {
-		color: #9095a3;
-	}
 }
 
 .#{$p}-icon {
@@ -1689,7 +1677,7 @@ html:has(.#{$p}-app[data-theme='dark']) #wpfooter {
 		font-weight: 700;
 	}
 
-	li.is-done &__mark {
+	& li.is-done &__mark {
 		background: var(--ir-ok-bg);
 		color: var(--ir-ok);
 	}
