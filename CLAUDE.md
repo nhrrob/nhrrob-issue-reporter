@@ -4,6 +4,10 @@ Slug `nhrrob-issue-reporter` · display name "NHR Issue Reporter" · menu label 
 
 Private repository, version 0.x, not on WordPress.org. `.ai/PRD.md` holds the scope, what was left out on purpose and the candidates for a paid version: read it before proposing a feature.
 
+## Issues
+
+- **Start from an issue labelled `help wanted`.** Robin adds that label after checking an issue: it is wanted and ready to build. An issue without it is still an idea, often one an AI tool suggested, and may change or be closed, so ask on the issue before starting. Every new issue without `help wanted` gets `needs-triage` on its own (`.github/workflows/triage.yml`).
+
 ## Rules that are specific to this plugin
 
 1. **A report can end up in a public repository.** The environment details are versions and names only: never the site's address, a path, an option value or anything about users. Everything that is sent is shown in the form first and can be edited.
