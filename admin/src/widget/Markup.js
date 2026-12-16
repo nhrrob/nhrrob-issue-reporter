@@ -201,10 +201,10 @@ export default function Markup( { base, shapes, setShapes, tool } ) {
 	};
 
 	return (
-		<div className="stage">
+		<div className="nhrrob-issue-reporter-stage">
 			<canvas
 				ref={ canvasRef }
-				className={ 'stage__canvas is-' + tool }
+				className={ 'nhrrob-issue-reporter-stage__canvas is-' + tool }
 				onPointerDown={ down }
 				onPointerMove={ move }
 				onPointerUp={ up }
@@ -217,7 +217,7 @@ export default function Markup( { base, shapes, setShapes, tool } ) {
 			/>
 			{ typing && (
 				<input
-					className="stage__text"
+					className="nhrrob-issue-reporter-stage__text"
 					style={ { left: typing.left, top: typing.top } }
 					ref={ textRef }
 					value={ text }

@@ -271,16 +271,23 @@ export default function Widget( { boot, host } ) {
 	const initial = ( boot.name || '?' ).trim().charAt( 0 ).toUpperCase();
 
 	return (
-		<div className="w" data-theme={ dark ? 'dark' : 'light' }>
+		<div
+			className="nhrrob-issue-reporter-w"
+			data-theme={ dark ? 'dark' : 'light' }
+		>
 			{ phase === 'idle' && boot.button && (
-				<button type="button" className="w-fab" onClick={ open }>
+				<button
+					type="button"
+					className="nhrrob-issue-reporter-w-fab"
+					onClick={ open }
+				>
 					<Icon d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
 					{ __( 'Feedback', 'nhrrob-issue-reporter' ) }
 				</button>
 			) }
 
 			{ phase === 'capturing' && (
-				<div className="w-pill" role="status">
+				<div className="nhrrob-issue-reporter-w-pill" role="status">
 					{ __( 'Taking a screenshot…', 'nhrrob-issue-reporter' ) }
 				</div>
 			) }
@@ -288,7 +295,8 @@ export default function Widget( { boot, host } ) {
 			{ notice && phase !== 'capturing' && (
 				<div
 					className={
-						'w-pill' + ( notice.ok ? ' is-ok' : ' is-bad' )
+						'nhrrob-issue-reporter-w-pill' +
+						( notice.ok ? ' is-ok' : ' is-bad' )
 					}
 					role={ notice.ok ? 'status' : 'alert' }
 				>
@@ -298,7 +306,7 @@ export default function Widget( { boot, host } ) {
 
 			{ ( phase === 'open' || phase === 'sending' ) && (
 				<div
-					className="w-overlay"
+					className="nhrrob-issue-reporter-w-overlay"
 					role="dialog"
 					aria-modal="true"
 					aria-label={ __(
@@ -306,11 +314,11 @@ export default function Widget( { boot, host } ) {
 						'nhrrob-issue-reporter'
 					) }
 				>
-					<div className="w-board">
+					<div className="nhrrob-issue-reporter-w-board">
 						{ base && ! off.includes( 'shot' ) ? (
 							<>
 								<div
-									className="w-tools"
+									className="nhrrob-issue-reporter-w-tools"
 									role="toolbar"
 									aria-label={ __(
 										'Mark the screenshot',
@@ -322,7 +330,7 @@ export default function Widget( { boot, host } ) {
 											key={ id }
 											type="button"
 											className={
-												'w-tool' +
+												'nhrrob-issue-reporter-w-tool' +
 												( tool === id ? ' is-on' : '' )
 											}
 											aria-label={ label }
@@ -333,10 +341,10 @@ export default function Widget( { boot, host } ) {
 											<Icon d={ d } />
 										</button>
 									) ) }
-									<span className="w-tools__sep" />
+									<span className="nhrrob-issue-reporter-w-tools__sep" />
 									<button
 										type="button"
-										className="w-tool is-text"
+										className="nhrrob-issue-reporter-w-tool is-text"
 										disabled={ ! shapes.length }
 										onClick={ () =>
 											setShapes( shapes.slice( 0, -1 ) )
@@ -356,7 +364,7 @@ export default function Widget( { boot, host } ) {
 								/>
 							</>
 						) : (
-							<p className="w-noshot">
+							<p className="nhrrob-issue-reporter-w-noshot">
 								{ base
 									? __(
 											'The screenshot is left out.',
@@ -370,8 +378,11 @@ export default function Widget( { boot, host } ) {
 						) }
 					</div>
 
-					<form className="w-panel" onSubmit={ send }>
-						<div className="w-panel__head">
+					<form
+						className="nhrrob-issue-reporter-w-panel"
+						onSubmit={ send }
+					>
+						<div className="nhrrob-issue-reporter-w-panel__head">
 							<strong>
 								{ __(
 									'Send feedback',
@@ -380,7 +391,7 @@ export default function Widget( { boot, host } ) {
 							</strong>
 							<button
 								type="button"
-								className="w-icon"
+								className="nhrrob-issue-reporter-w-icon"
 								onClick={ switchTheme }
 								aria-label={
 									dark
@@ -405,7 +416,7 @@ export default function Widget( { boot, host } ) {
 							</button>
 							<button
 								type="button"
-								className="w-icon"
+								className="nhrrob-issue-reporter-w-icon"
 								onClick={ close }
 								disabled={ busy }
 								aria-label={ __(
@@ -417,9 +428,9 @@ export default function Widget( { boot, host } ) {
 							</button>
 						</div>
 
-						<div className="w-panel__body">
+						<div className="nhrrob-issue-reporter-w-panel__body">
 							{ shapes.length > 0 && (
-								<span className="w-count">
+								<span className="nhrrob-issue-reporter-w-count">
 									{ sprintf(
 										/* translators: %d: number of marks on the screenshot. */
 										_n(
@@ -432,16 +443,19 @@ export default function Widget( { boot, host } ) {
 									) }
 								</span>
 							) }
-							<label className="w-label" htmlFor="w-what">
+							<label
+								className="nhrrob-issue-reporter-w-label"
+								htmlFor="nhrrob-issue-reporter-w-what"
+							>
 								{ __(
 									'What’s wrong?',
 									'nhrrob-issue-reporter'
 								) }
 							</label>
 							<textarea
-								id="w-what"
+								id="nhrrob-issue-reporter-w-what"
 								ref={ textRef }
-								className="w-field"
+								className="nhrrob-issue-reporter-w-field"
 								rows="5"
 								maxLength="5000"
 								value={ text }
@@ -456,13 +470,16 @@ export default function Widget( { boot, host } ) {
 								} }
 							/>
 
-							<span className="w-label" id="w-kind">
+							<span
+								className="nhrrob-issue-reporter-w-label"
+								id="nhrrob-issue-reporter-w-kind"
+							>
 								{ __( 'Kind', 'nhrrob-issue-reporter' ) }
 							</span>
 							<div
-								className="w-seg"
+								className="nhrrob-issue-reporter-w-seg"
 								role="radiogroup"
-								aria-labelledby="w-kind"
+								aria-labelledby="nhrrob-issue-reporter-w-kind"
 							>
 								{ KINDS.map( ( [ id, label ] ) => (
 									<button
@@ -471,7 +488,7 @@ export default function Widget( { boot, host } ) {
 										role="radio"
 										aria-checked={ kind === id }
 										className={
-											'w-seg__btn' +
+											'nhrrob-issue-reporter-w-seg__btn' +
 											( kind === id ? ' is-on' : '' )
 										}
 										onClick={ () => setKind( id ) }
@@ -481,25 +498,25 @@ export default function Widget( { boot, host } ) {
 								) ) }
 							</div>
 
-							<span className="w-label">
+							<span className="nhrrob-issue-reporter-w-label">
 								{ __(
 									'Added for the developer',
 									'nhrrob-issue-reporter'
 								) }
 							</span>
-							<p className="w-help">
+							<p className="nhrrob-issue-reporter-w-help">
 								{ __(
 									'Switch off anything you would rather not send.',
 									'nhrrob-issue-reporter'
 								) }
 							</p>
-							<div className="w-chips">
+							<div className="nhrrob-issue-reporter-w-chips">
 								{ chips.map( ( [ key, label ] ) => (
 									<button
 										key={ key }
 										type="button"
 										className={
-											'w-chip' +
+											'nhrrob-issue-reporter-w-chip' +
 											( off.includes( key )
 												? ' is-off'
 												: '' ) +
@@ -516,14 +533,19 @@ export default function Widget( { boot, host } ) {
 							</div>
 						</div>
 
-						<div className="w-panel__foot">
-							<span className="w-avatar" aria-hidden="true">
+						<div className="nhrrob-issue-reporter-w-panel__foot">
+							<span
+								className="nhrrob-issue-reporter-w-avatar"
+								aria-hidden="true"
+							>
 								{ initial }
 							</span>
-							<span className="w-who">{ boot.name }</span>
+							<span className="nhrrob-issue-reporter-w-who">
+								{ boot.name }
+							</span>
 							<button
 								type="submit"
-								className="w-send"
+								className="nhrrob-issue-reporter-w-send"
 								disabled={ busy || ! text.trim() }
 							>
 								{ busy
