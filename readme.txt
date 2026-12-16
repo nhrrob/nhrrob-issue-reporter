@@ -145,7 +145,7 @@ In the plugin's `admin/src` folder. `admin/build` is made from it with `@wordpre
 * The readme links the GitHub repository and the Slack community.
 
 = 0.6.1 =
-* The settings screen can take a shared look (colours, corners, font) and a fixed light or dark theme from another NHR plugin, and keeps its own look when none is set. Developers: the `nhr_admin_parent_menu` filter moves the screen under another menu.
+* The settings screen can take a shared look (colours, corners, font) and a fixed light or dark theme from another NHR plugin, and keeps its own look when none is set. Developers: a filter moves the screen under another menu.
 
 = 0.6.0 =
 * Better: the Connect GitHub screen and the FAQ say what GitHub's approval page shows, so it can be told apart from a copy.
