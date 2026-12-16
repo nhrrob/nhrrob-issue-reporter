@@ -5,15 +5,16 @@ What was done and what is left open, one section per day, newest first.
 ## 2026-12-16
 
 - WordPress.org's first review of 0.6.2 asked for three things, fixed in 0.6.3 on `wporg-review-fixes`. The readme's "nothing goes to a third party until you send an issue to GitHub" now holds for everything the plugin does: it talks to GitHub only, and the Inbox has a `nhrrobIssueReporter.inboxActions` filter for buttons from another plugin. `nhr_admin_parent_menu` is now `nhrrob_admin_parent_menu`, and `window.nhrUi` is now `window.nhrrobUi` so the same remark doesn't come back. `find-similar-issues` no longer saves a `repo` it is given, since it is marked read-only.
+- `/wporg-ready` on 0.6.3: the dark page is a prefixed class set by `AppShell`, not `html:has()` rules; the checklist rule's selector is scoped under its class; the last `nhr_admin_parent_menu` in the changelog and the "paid add-on" wording in `CLAUDE.md`, the decisions and the notes are gone. Plugin Check on the unzipped 0.6.3 package: no errors or warnings.
 - NHR Suite 0.1.1 (branch `nhrrob-prefix`) answers both the old and the new names, so the single menu keeps this screen. The other NHR plugins still read the old names until they are released again.
 
 ## 2026-12-12
 
 - NHR Social Login was approved on WordPress.org, so this plugin is next. `/wporg-ready --fix` on `main` (0.6.1), with what the reviews of Post Insights and Social Login asked about checked up front: nonces, outside requests before opt-in, logging users in, tables, SQL, readme headings, CSS outside the app.
 - Clean: no user is created or logged in, no tables, no SQL but the uninstall's prepared `DELETE`, every route behind `can_manage()` and the REST nonce (`POST /feedback` behind `can_send()`), one `$_GET` that only preselects a plugin. Outside requests happen only after the owner acts: GitHub after connecting.
-- Fixed on `wporg-prep`: the notes are this one file (#38); the paid add-on and competitor names left the PRD, decisions and notes; `Plugin URI` is back now the repository is public; `package.json` ships in git exports too; readme links (#43), blank lines after headings (#40), tested up to 7.2; a Playground blueprint (#37); the dark-theme rules recorded (#41). Released as 0.6.2.
+- Fixed on `wporg-prep`: the notes are this one file (#38); business wording and competitor names left the PRD, decisions and notes; `Plugin URI` is back now the repository is public; `package.json` ships in git exports too; readme links (#43), blank lines after headings (#40), tested up to 7.2; a Playground blueprint (#37); the dark-theme rules recorded (#41). Released as 0.6.2.
 - Plugin Check on the zip's files: no errors or warnings once "Tested up to" was 7.2. PHPCS, 96 unit tests, JS lint and an unchanged build pass.
-- Left open: older issues name the paid add-on or competitors (open #33, #36, #39; closed #19, #24, #25, #26). Moving them is Robin's call.
+- Left open: older issues still hold business wording or competitor names (open #33, #36, #39; closed #15, #20, #24, #25, #26). What to do with them is Robin's call.
 
 ## 2026-12-03
 

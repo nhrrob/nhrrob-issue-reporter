@@ -2,9 +2,9 @@
 
 Slug `nhrrob-issue-reporter` · display name "NHR Issue Reporter" · menu label **Report Issue** (Tools → Report Issue; never "NHR" in the UI).
 
-Public repository, version 0.x. **WordPress.org status:** 0.6.2 prepared on 2026-12-12 (`wporg-prep`), not yet submitted; the zip is built as described under "Releases". `.ai/PRD.md` holds the scope, what is planned, what was left out on purpose, and what stays free: read it before proposing a feature. `.ai/DESIGN.md` and `docs/design/` hold the "Aurora" design: a design change updates both in the same pull request. `docs/DECISIONS.md` says why the tools, checks, dependencies and rules are the way they are, and what undoing each would take: read it before changing one. `docs/NOTES.md` has a section per working day, newest first.
+Public repository, version 0.x. **WordPress.org status:** 0.6.2 submitted on 2026-12-13 and pended by the review of 2026-12-16 (prefix, read-only ability, readme). 0.6.3 answers it (`wporg-review-fixes`); upload its zip, built as described under "Releases", and reply on the review thread. `.ai/PRD.md` holds the scope, what is planned, what was left out on purpose, and what stays free: read it before proposing a feature. `.ai/DESIGN.md` and `docs/design/` hold the "Aurora" design: a design change updates both in the same pull request. `docs/DECISIONS.md` says why the tools, checks, dependencies and rules are the way they are, and what undoing each would take: read it before changing one. `docs/NOTES.md` has a section per working day, newest first.
 
-**This repository is public.** Pricing, competitor research, positioning and the paid add-on's plan live in the private nhrrob/nhrrob-issue-reporter-pro (`docs/`); read them there and never copy them into this repository, its issues or its pull requests.
+**This repository is public.** Business documents (pricing, competitor research, positioning, plans) live in a private repository; never copy them into this repository, its issues or its pull requests.
 
 **Decision log rule:** a pull request that adds a tool, script, check, dependency or rule adds a row to `docs/DECISIONS.md` in the same pull request. One that reverses a decision strikes its row and adds a new one; it never deletes a row.
 
@@ -122,6 +122,6 @@ Releases are made by hand, as in Post Insights; nothing is tagged on a version c
 
 The blog (`nhrrob/nazmulrobin_blog`) requires the plugin by these tags with Composer, so a release reaches it in Dependabot's next pull request.
 
-The zip holds what `.distignore` leaves in, with the production autoloader: on an up-to-date `main`, `composer install --no-dev`, then `wp dist-archive . "<dir>" --force` (for WordPress.org, `<dir>` is `~/Work Zone/WordPress.org submissions`). It ships `admin/src` and `package.json` so the source of `admin/build` is in it. Unzip it and check it with `wp plugin check <dir>/nhrrob-issue-reporter --slug=nhrrob-issue-reporter`; before tagging, run `~/Sites/nhrrob-staging/bin/prerelease-check nhrrob-issue-reporter`. Nothing about the paid add-on goes into a shipped file.
+The zip holds what `.distignore` leaves in, with the production autoloader: on an up-to-date `main`, `composer install --no-dev`, then `wp dist-archive . "<dir>" --force` (for WordPress.org, `<dir>` is `~/Work Zone/WordPress.org submissions`). It ships `admin/src` and `package.json` so the source of `admin/build` is in it. Unzip it and check it with `wp plugin check <dir>/nhrrob-issue-reporter --slug=nhrrob-issue-reporter`; before tagging, run `~/Sites/nhrrob-staging/bin/prerelease-check nhrrob-issue-reporter`. Nothing about business plans goes into a shipped file.
 
 The screenshots are taken on the dev site with sample data from a temporary mu-plugin (see "Trying it locally"), at 1440px wide, light, with the dark theme as the last one. The first is the widget on a sample page, sent by an editor; scroll to the top before a full-page capture, or wp-admin's fixed bars land mid-page.
