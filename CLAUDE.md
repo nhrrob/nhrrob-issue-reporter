@@ -24,7 +24,7 @@ Public repository, version 0.x. **WordPress.org status:** 0.6.2 prepared on 2026
 
 ```
 nhrrob-issue-reporter.php   main class, constants; Rest always, Admin in the dashboard only
-uninstall.php               deletes the three options (and one 0.6.0 to 0.6.2 left), the device-code transients, the feedback and its screenshots, per site
+uninstall.php               deletes the three options, the device-code transients, the feedback and its screenshots, per site
 includes/
   Admin.php        Tools → Report Issue: mount point, enqueue, boot data, the "Report issue" plugin link
   Rest.php         the routes the app calls; text() and line() keep what was typed

@@ -4,15 +4,14 @@ What was done and what is left open, one section per day, newest first.
 
 ## 2026-12-16
 
-- WordPress.org's first review of 0.6.2 asked for three things, fixed in 0.6.3 on `wporg-review-fixes`. The readme's "nothing goes to a third party" was at odds with the agency hub: the hub's client side is removed, so the plugin talks to GitHub only, and the Inbox has a `nhrrobIssueReporter.inboxActions` filter for buttons from another plugin. `nhr_admin_parent_menu` is now `nhrrob_admin_parent_menu`, and `window.nhrUi` is now `window.nhrrobUi` so the same remark doesn't come back. `find-similar-issues` no longer saves a `repo` it is given, since it is marked read-only.
+- WordPress.org's first review of 0.6.2 asked for three things, fixed in 0.6.3 on `wporg-review-fixes`. The readme's "nothing goes to a third party until you send an issue to GitHub" now holds for everything the plugin does: it talks to GitHub only, and the Inbox has a `nhrrobIssueReporter.inboxActions` filter for buttons from another plugin. `nhr_admin_parent_menu` is now `nhrrob_admin_parent_menu`, and `window.nhrUi` is now `window.nhrrobUi` so the same remark doesn't come back. `find-similar-issues` no longer saves a `repo` it is given, since it is marked read-only.
 - NHR Suite 0.1.1 (branch `nhrrob-prefix`) answers both the old and the new names, so the single menu keeps this screen. The other NHR plugins still read the old names until they are released again.
-- `uninstall.php` still deletes `nhrrob_issue_reporter_hub`, the option 0.6.0 to 0.6.2 kept for a connected hub.
 
 ## 2026-12-12
 
 - NHR Social Login was approved on WordPress.org, so this plugin is next. `/wporg-ready --fix` on `main` (0.6.1), with what the reviews of Post Insights and Social Login asked about checked up front: nonces, outside requests before opt-in, logging users in, tables, SQL, readme headings, CSS outside the app.
-- Clean: no user is created or logged in, no tables, no SQL but the uninstall's prepared `DELETE`, every route behind `can_manage()` and the REST nonce (`POST /feedback` behind `can_send()`), one `$_GET` that only preselects a plugin. Outside requests happen only after the owner acts: GitHub after connecting, the hub after pasting a key, sending to it automatically off by default.
-- Fixed on `wporg-prep`: the notes are this one file (#38); the paid add-on and competitor names left the PRD, decisions, notes, `Hub.php` and its test; `Plugin URI` is back now the repository is public; the hub is reached with `wp_safe_remote_post()`; `package.json` ships in git exports too; readme links (#43), blank lines after headings (#40), tested up to 7.2; a Playground blueprint (#37); the dark-theme rules recorded (#41). Released as 0.6.2.
+- Clean: no user is created or logged in, no tables, no SQL but the uninstall's prepared `DELETE`, every route behind `can_manage()` and the REST nonce (`POST /feedback` behind `can_send()`), one `$_GET` that only preselects a plugin. Outside requests happen only after the owner acts: GitHub after connecting.
+- Fixed on `wporg-prep`: the notes are this one file (#38); the paid add-on and competitor names left the PRD, decisions and notes; `Plugin URI` is back now the repository is public; `package.json` ships in git exports too; readme links (#43), blank lines after headings (#40), tested up to 7.2; a Playground blueprint (#37); the dark-theme rules recorded (#41). Released as 0.6.2.
 - Plugin Check on the zip's files: no errors or warnings once "Tested up to" was 7.2. PHPCS, 96 unit tests, JS lint and an unchanged build pass.
 - Left open: older issues name the paid add-on or competitors (open #33, #36, #39; closed #19, #24, #25, #26). Moving them is Robin's call.
 
@@ -132,9 +131,6 @@ moved to a private repository.
   `nhrrob_issue_reporter_issue_state` (state of a row with `tracker`), and the
   Report form and Inbox accept routed targets without a GitHub token. Tests
   for routes, routed sends and tracker state.
-- Now 0.6.0: the Agency hub (Settings → Agency hub, `includes/Hub.php`):
-  connect with a key, "Send to agency" in the Inbox, optional send as it
-  arrives; signed with HMAC. Readme's External services, uninstall, tests.
 
 ## 2026-11-10
 

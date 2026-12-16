@@ -140,17 +140,14 @@ In the plugin's `admin/src` folder. `admin/build` is made from it with `@wordpre
 * The filter that moves the screen under another menu is now `nhrrob_admin_parent_menu`, and the shared theme setting is read from `window.nhrrobUi`.
 * Developers: the `nhrrobIssueReporter.inboxActions` JavaScript filter adds buttons under a piece of feedback in the Inbox.
 * `find-similar-issues` only searches: a `repo` given to it is no longer saved in the settings.
-* Removed: the agency hub. Feedback is sent only to GitHub, when you send it.
 
 = 0.6.2 =
-* Security: the agency hub is reached only at a public address; a key that points at a local or private address is refused.
 * The readme links the GitHub repository and the Slack community.
 
 = 0.6.1 =
 * The settings screen can take a shared look (colours, corners, font) and a fixed light or dark theme from another NHR plugin, and keeps its own look when none is set. Developers: the `nhr_admin_parent_menu` filter moves the screen under another menu.
 
 = 0.6.0 =
-* New: Agency hub. An agency that looks after the site can give a key; feedback then goes to its own WordPress site, from the Inbox ("Send to agency") or as it arrives. Settings → Agency hub.
 * Better: the Connect GitHub screen and the FAQ say what GitHub's approval page shows, so it can be told apart from a copy.
 * Developers: the nhrrob_issue_reporter_can_send, nhrrob_issue_reporter_feedback_row, nhrrob_issue_reporter_targets and nhrrob_issue_reporter_issue_state filters. A plugin or theme can be routed to another tracker; it then needs no GitHub repository or token, and is never sent to GitHub.
 * Better: the Inbox says "Send as an issue", since an issue may go somewhere other than GitHub.

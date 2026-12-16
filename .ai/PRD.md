@@ -7,7 +7,7 @@ I run my own plugins on my own sites. When one misbehaves I notice it in the das
 ## Who it is for
 
 - **Now:** me, on my own sites, reporting on my own plugins.
-- **Since 0.5.0:** agencies and freelancers running UAT on client sites. The client marks the spot on the page, the developer gets a clean issue: self-hosted, straight to GitHub. The widget, annotation and an Inbox go into this free plugin (they are free elsewhere).
+- **Since 0.5.0:** teams and freelancers running UAT on client sites. The client marks the spot on the page, the developer gets a clean issue: self-hosted, straight to GitHub. The widget, annotation and an Inbox go into this free plugin (they are free elsewhere).
 
 ## What 0.1 does
 
@@ -54,7 +54,7 @@ The "Aurora" redesign (#15), light and dark, from the mockups in `docs/design/` 
 
 ## Added in 0.5.0 (client feedback and UAT)
 
-The direction (2026-11-23): a UAT and client-feedback tool that agencies, including big ones, can use; GitHub is one destination. Built from the mockups in `docs/design/` (`AuroraWidget.dc.html`, `AuroraInbox.dc.html`, the Client widget tab of `AuroraSettings.dc.html`):
+The direction (2026-11-23): a UAT and client-feedback tool that teams, including big ones, can use; GitHub is one destination. Built from the mockups in `docs/design/` (`AuroraWidget.dc.html`, `AuroraInbox.dc.html`, the Client widget tab of `AuroraSettings.dc.html`):
 
 - **A Report button on every page, front and admin** for chosen roles: an admin-bar item on the site and on every wp-admin screen, and a floating Feedback button on the site (#25). Off until switched on; administrators and editors by default.
 - **The feedback widget**: a screenshot of the view, marked with box, arrow, freehand, text and blur; what is wrong; bug, change or question. Page, browser, window size and console errors are added as chips the reviewer can switch off.
