@@ -140,6 +140,7 @@ In the plugin's `admin/src` folder. `admin/build` is made from it with `@wordpre
 * The filter that moves the screen under another menu is now `nhrrob_admin_parent_menu`, and the shared theme setting is read from `window.nhrrobUi`.
 * Developers: the `nhrrobIssueReporter.inboxActions` JavaScript filter adds buttons under a piece of feedback in the Inbox.
 * `find-similar-issues` only searches: a `repo` given to it is no longer saved in the settings.
+* Every class in the feedback widget's stylesheet now starts with `nhrrob-issue-reporter-`.
 
 = 0.6.2 =
 * The readme links the GitHub repository and the Slack community.

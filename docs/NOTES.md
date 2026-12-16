@@ -6,6 +6,7 @@ What was done and what is left open, one section per day, newest first.
 
 - WordPress.org's first review of 0.6.2 asked for three things, fixed in 0.6.3 on `wporg-review-fixes`. The readme's "nothing goes to a third party until you send an issue to GitHub" now holds for everything the plugin does: it talks to GitHub only, and the Inbox has a `nhrrobIssueReporter.inboxActions` filter for buttons from another plugin. `nhr_admin_parent_menu` is now `nhrrob_admin_parent_menu`, and `window.nhrUi` is now `window.nhrrobUi` so the same remark doesn't come back. `find-similar-issues` no longer saves a `repo` it is given, since it is marked read-only.
 - `/wporg-ready` on 0.6.3: the dark page is a prefixed class set by `AppShell`, not `html:has()` rules; the checklist rule's selector is scoped under its class; the last `nhr_admin_parent_menu` in the changelog and the "paid add-on" wording in `CLAUDE.md`, the decisions and the notes are gone. Plugin Check on the unzipped 0.6.3 package: no errors or warnings.
+- The feedback widget's short class names (`.w`, `.w-panel`, `.stage`) now start with `nhrrob-issue-reporter-`, so every selector in both stylesheets carries the prefix. Checked in light and dark on nhrrob-dev. `nhrir-` was considered and left: it would mean two prefixes, or renaming the whole app's CSS.
 - NHR Suite 0.1.1 (branch `nhrrob-prefix`) answers both the old and the new names, so the single menu keeps this screen. The other NHR plugins still read the old names until they are released again.
 
 ## 2026-12-12
