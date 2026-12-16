@@ -4,7 +4,7 @@ Tags: feedback, bug report, uat, client feedback, github
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6.2
+Stable tag: 0.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ On WordPress 6.9 and later the plugin registers four abilities, for the Abilitie
 - `nhrrob-issue-reporter/report-issue`: opens the issue, optionally with labels and screenshots.
 - `nhrrob-issue-reporter/comment-on-issue`: adds a comment to an issue.
 
-Each runs the same code as the form, as the person who is logged in. For a plugin without a repository, pass `repo`: it is checked with GitHub and saved.
+Each runs the same code as the form, as the person who is logged in. For a plugin without a repository, pass `repo`: it is checked with GitHub, and `report-issue` and `comment-on-issue` save it; `find-similar-issues` only searches it and changes nothing.
 
 ### For developers
 - `nhrrob_issue_reporter_capability`: who may report and manage.
@@ -55,7 +55,7 @@ Each runs the same code as the form, as the person who is logged in. For a plugi
 - `nhrrob_issue_reporter_state` and `nhrrob_issue_reporter_enqueue`, with the `nhrrobIssueReporter.app` JavaScript filter: add screens to the app.
 - `nhrrob_issue_reporter_client_id`: use your own GitHub OAuth App for Connect GitHub.
 - `nhrrob_issue_reporter_can_send`: let more people use the feedback widget.
-- `nhrrob_issue_reporter_feedback_row`: change a piece of feedback as the Inbox shows it.
+- `nhrrob_issue_reporter_feedback_row`: change a piece of feedback as the Inbox shows it, and the `nhrrobIssueReporter.inboxActions` JavaScript filter: add buttons under it.
 - `nhrrob_issue_reporter_targets`: give a plugin or theme a `route`, so its reports go through `nhrrob_issue_reporter_pre_send` to another tracker instead of GitHub; `nhrrob_issue_reporter_issue_state` then says whether those issues are open or closed.
 
 == Installation ==
@@ -89,13 +89,6 @@ Nothing is sent to GitHub in the background or for visitors.
 
 - [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
 - [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
-
-An agency hub, only after you paste a hub key under Settings → Agency hub. The hub is another WordPress site, run by the agency that gave you the key, not a service of ours:
-
-- connecting: the key's token, your site's address and name, and the plugin's version, to receive this site's own secret;
-- "Send to agency" in the Inbox, or each new piece of feedback when you switch that on: its text, kind, severity, page, browser, screen size, console errors, the reporter's display name, and the screenshot. Signed with the secret.
-
-Nothing goes to the hub before you connect, and Disconnect forgets it. What the agency does with the feedback is up to the agency.
 
 == Frequently Asked Questions ==
 
@@ -142,6 +135,12 @@ In the plugin's `admin/src` folder. `admin/build` is made from it with `@wordpre
 7. The dark theme.
 
 == Changelog ==
+
+= 0.6.3 =
+* The filter that moves the screen under another menu is now `nhrrob_admin_parent_menu`, and the shared theme setting is read from `window.nhrrobUi`.
+* Developers: the `nhrrobIssueReporter.inboxActions` JavaScript filter adds buttons under a piece of feedback in the Inbox.
+* `find-similar-issues` only searches: a `repo` given to it is no longer saved in the settings.
+* Removed: the agency hub. Feedback is sent only to GitHub, when you send it.
 
 = 0.6.2 =
 * Security: the agency hub is reached only at a public address; a key that points at a local or private address is refused.

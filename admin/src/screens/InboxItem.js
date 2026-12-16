@@ -5,6 +5,7 @@
  * site's address, so they go only with the tick.
  */
 import { useState } from '@wordpress/element';
+import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 
 import api from '../api';
@@ -96,6 +97,9 @@ export default function InboxItem( {
 	navigate,
 } ) {
 	const toast = useToast();
+	// More buttons under the feedback, from another plugin: components that
+	// get { item, data, onChange }.
+	const actions = applyFilters( 'nhrrobIssueReporter.inboxActions', [] );
 	// A target with a route goes to another tracker and needs no GitHub token.
 	const targets = data.plugins.filter(
 		( p ) => p.route || ( p.repo && data.hasToken )
@@ -146,17 +150,6 @@ export default function InboxItem( {
 		api( '/feedback/' + item.id, 'POST', fields )
 			.then( ( answer ) => onChange( answer.item ) )
 			.catch( ( e ) => toast( e.message || String( e ), 'error' ) );
-
-	const toHub = () => {
-		setBusy( true );
-		api( '/hub/send', 'POST', { id: item.id } )
-			.then( ( answer ) => {
-				onChange( answer.item );
-				toast( __( 'Sent to the agency', 'nhrrob-issue-reporter' ) );
-			} )
-			.catch( ( e ) => toast( e.message || String( e ), 'error' ) )
-			.finally( () => setBusy( false ) );
-	};
 
 	const send = () => {
 		if ( ! file || ! title.trim() || ! text.trim() || busy ) {
@@ -224,11 +217,6 @@ export default function InboxItem( {
 					<External href={ item.issue.url }>
 						{ item.issue.repo + '#' + item.issue.number }
 					</External>
-				) }
-				{ item.hub > 0 && (
-					<span className={ P + 'pill ' + P + 'pill--info' }>
-						{ __( 'Sent to agency', 'nhrrob-issue-reporter' ) }
-					</span>
 				) }
 			</header>
 
@@ -491,11 +479,14 @@ export default function InboxItem( {
 						{ __( 'Mark done', 'nhrrob-issue-reporter' ) }
 					</Button>
 				) }
-				{ data.hub && data.hub.connected && ! item.hub && (
-					<Button disabled={ busy } onClick={ toHub }>
-						{ __( 'Send to agency', 'nhrrob-issue-reporter' ) }
-					</Button>
-				) }
+				{ actions.map( ( Action, i ) => (
+					<Action
+						key={ i }
+						item={ item }
+						data={ data }
+						onChange={ onChange }
+					/>
+				) ) }
 				{ item.status !== 'sent' && targets.length > 0 && (
 					<Button
 						variant="primary"

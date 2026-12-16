@@ -182,13 +182,15 @@ class Repos {
 	 *
 	 * A plugin, must-use plugin or theme without one can be given a
 	 * repository here (the `repo` input of the abilities): it is checked with
-	 * GitHub and saved under Settings, as the Repositories tab would.
+	 * GitHub and, unless `$save` is false, saved under Settings, as the
+	 * Repositories tab would.
 	 *
 	 * @param mixed $key  Key from all(), such as a plugin file.
 	 * @param mixed $repo Optional repository for a target without one.
+	 * @param bool  $save Whether to save that repository. False for a search, which changes nothing.
 	 * @return array|\WP_Error One target, as all() returns it.
 	 */
-	public static function resolve( $key, $repo = null ) {
+	public static function resolve( $key, $repo = null, $save = true ) {
 		$targets = self::all();
 		$key     = is_string( $key ) ? $key : '';
 
@@ -220,9 +222,11 @@ class Repos {
 			return self::refused( $checked->get_error_message() );
 		}
 
-		$settings                  = Settings::get();
-		$settings['repos'][ $key ] = $clean;
-		Settings::update( $settings );
+		if ( $save ) {
+			$settings                  = Settings::get();
+			$settings['repos'][ $key ] = $clean;
+			Settings::update( $settings );
+		}
 
 		$target['repo'] = $clean;
 

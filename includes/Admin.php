@@ -53,8 +53,7 @@ class Admin {
 		 *
 		 * @param string $parent Parent menu slug, or ''.
 		 */
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- shared by every NHR plugin, so it can't carry this one's prefix.
-		$parent = (string) apply_filters( 'nhr_admin_parent_menu', '' );
+		$parent = (string) apply_filters( 'nhrrob_admin_parent_menu', '' );
 
 		$this->hook = '' === $parent
 			? add_management_page( __( 'Report Issue', 'nhrrob-issue-reporter' ), __( 'Report Issue', 'nhrrob-issue-reporter' ), $capability, self::SLUG, [ $this, 'render' ] )

@@ -157,6 +157,16 @@ class RestTest extends TestCase {
 		$this->assertSame( [ 'q/q.php' => 'me/q' ], $saved[1]['repos'] );
 	}
 
+	public function testASearchWithARepositoryDoesNotSaveIt() {
+		$this->site();
+		WP_Mock::userFunction( 'wp_remote_retrieve_response_code' )->andReturn( 200 );
+		WP_Mock::userFunction( 'wp_remote_retrieve_body' )->andReturn( '{"full_name":"me/q","items":[]}' );
+		WP_Mock::userFunction( 'wp_remote_request' )->twice()->andReturn( [] );
+		WP_Mock::userFunction( 'update_option' )->never();
+
+		$this->assertSame( [ 'issues' => [] ], ( new Rest() )->similar( $this->request( [ 'plugin' => 'q/q.php', 'repo' => 'me/q', 'title' => 'Broken button' ] ) ) );
+	}
+
 	public function testAnUnsavedOtherRepositoryIsNotATarget() {
 		$this->site();
 		WP_Mock::userFunction( 'wp_remote_request' )->never();

@@ -2,6 +2,12 @@
 
 What was done and what is left open, one section per day, newest first.
 
+## 2026-12-16
+
+- WordPress.org's first review of 0.6.2 asked for three things, fixed in 0.6.3 on `wporg-review-fixes`. The readme's "nothing goes to a third party" was at odds with the agency hub: the hub's client side is removed, so the plugin talks to GitHub only, and the Inbox has a `nhrrobIssueReporter.inboxActions` filter for buttons from another plugin. `nhr_admin_parent_menu` is now `nhrrob_admin_parent_menu`, and `window.nhrUi` is now `window.nhrrobUi` so the same remark doesn't come back. `find-similar-issues` no longer saves a `repo` it is given, since it is marked read-only.
+- NHR Suite 0.1.1 (branch `nhrrob-prefix`) answers both the old and the new names, so the single menu keeps this screen. The other NHR plugins still read the old names until they are released again.
+- `uninstall.php` still deletes `nhrrob_issue_reporter_hub`, the option 0.6.0 to 0.6.2 kept for a connected hub.
+
 ## 2026-12-12
 
 - NHR Social Login was approved on WordPress.org, so this plugin is next. `/wporg-ready --fix` on `main` (0.6.1), with what the reviews of Post Insights and Social Login asked about checked up front: nonces, outside requests before opt-in, logging users in, tables, SQL, readme headings, CSS outside the app.

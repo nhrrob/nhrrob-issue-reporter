@@ -11,7 +11,7 @@ Public repository, version 0.x. **WordPress.org status:** 0.6.2 prepared on 2026
 ## Rules that are specific to this plugin
 
 1. **A report can end up in a public repository.** The environment details are versions and names only: never the site's address, a path, an option value or anything about users. Everything that is sent is shown in the form first and can be edited. The one exception is a screenshot link, which shows the site's address: it is only sent with `allowSiteAddress: true`, the tick under the screenshots, and the server refuses screenshots without it.
-2. **The token goes to `api.github.com` and nowhere else**, and never leaves the server: no REST answer and no page contains it, not even masked. The app only learns `hasToken` and `tokenInConfig`. `GitHub::request()` is the only place that sends it. `Connect::post()` calls github.com/login for "Connect GitHub" (device flow) with the public client ID and no token, and receives the token there; the device code stays in a transient on the server. Those two, and `Hub::post()` (the agency hub the owner connected, with feedback the owner sends there; never a token), are the only places that make an HTTP request.
+2. **The token goes to `api.github.com` and nowhere else**, and never leaves the server: no REST answer and no page contains it, not even masked. The app only learns `hasToken` and `tokenInConfig`. `GitHub::request()` is the only place that sends it. `Connect::post()` calls github.com/login for "Connect GitHub" (device flow) with the public client ID and no token, and receives the token there; the device code stays in a transient on the server. Those two are the only places that make an HTTP request.
 3. **A repository is always `owner/name` on github.com**, produced by `Repos::normalize()`. Nothing else may be put into an API path. A target with a `route` (from `nhrrob_issue_reporter_targets`) belongs to another plugin's tracker: it is never searched, commented on or sent at GitHub.
 4. **Nothing is sent to GitHub without the user acting.** No request to GitHub on the front end or in cron; the feedback widget only posts to this site (`POST /feedback`), and its feedback waits in the Inbox until someone who may report sends it. The user acts in the plugin's own screen, or through an ability run as them (an agent using their application password). The similar-issue search runs when the title field is left; saving a new repository in Settings checks it with GitHub; opening the app (`GET /state`) makes no outside request. The Sent tab asks for the state of open issues only, at most 10 per view and each at most every 15 minutes.
 5. **Every REST route and ability is behind `Settings::can_manage()`** (default `activate_plugins`, filter `nhrrob_issue_reporter_capability`); the routes also with the REST nonce. The one exception is `POST /feedback`, behind `Feedback\Widget::can_send()`: the widget is switched on, the person is logged in and has one of the chosen roles.
@@ -24,7 +24,7 @@ Public repository, version 0.x. **WordPress.org status:** 0.6.2 prepared on 2026
 
 ```
 nhrrob-issue-reporter.php   main class, constants; Rest always, Admin in the dashboard only
-uninstall.php               deletes the four options, the device-code transients, the feedback and its screenshots, per site
+uninstall.php               deletes the three options (and one 0.6.0 to 0.6.2 left), the device-code transients, the feedback and its screenshots, per site
 includes/
   Admin.php        Tools → Report Issue: mount point, enqueue, boot data, the "Report issue" plugin link
   Rest.php         the routes the app calls; text() and line() keep what was typed
@@ -36,7 +36,6 @@ includes/
   Reports.php      the list of sent reports, their state and comment counts
   Screenshots.php  upload to the media library, Markdown links, whether GitHub can reach the site
   Connect.php      "Connect GitHub": device flow start and poll, run from the server; the client ID
-  Hub.php          the agency hub, client side: connect with a pasted key, send feedback signed with the site's secret (wp_safe_remote_post)
   Feedback/Store.php   the feedback post type: create, list, update, delete, mark sent; screenshots out of the Media Library
   Feedback/Routes.php  GET and POST /feedback, POST and DELETE /feedback/<id>
   Feedback/Widget.php  who may send (can_send), the admin-bar item, the widget's scripts
@@ -54,14 +53,13 @@ docs/wporg/        icon.html and banner.html, the sources of the WordPress.org i
 .github/ci/smoke.php        calls every GET route inside a real WordPress, fails on any PHP notice
 ```
 
-## Stored data (four options, none autoloaded, and the feedback posts)
+## Stored data (three options, none autoloaded, and the feedback posts)
 
 | Option | Holds | Cap |
 |---|---|---|
 | `nhrrob_issue_reporter_settings` | `repos`: target key → `owner/name`, only where it differs from the header; `extra`: other repositories, rows of `label` and `repo`; `widget`: `enabled` (off by default), `roles` (administrator and editor by default), `button` | one row per target |
 | `nhrrob_issue_reporter_token` | the GitHub token, when it is not set in `wp-config.php` | one string |
 | `nhrrob_issue_reporter_reports` | sent reports, newest first: `plugin`, `repo`, `number`, `url`, `title`, `time`, `state`, `checked`, and `comments` once one was added | 100 rows |
-| `nhrrob_issue_reporter_hub` | the agency hub, once connected: `base`, `site`, `secret`, `name`, `auto` (off by default), `since` | one row |
 
 The text of a report is not stored; it lives on GitHub. Screenshots of New report are ordinary attachments in the media library.
 
