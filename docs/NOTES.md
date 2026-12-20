@@ -2,6 +2,14 @@
 
 What was done and what is left open, one section per day, newest first.
 
+## 2026-12-20
+
+- WordPress.org approved the plugin. 0.6.3 is the first version released there; its code is the approved zip, unchanged.
+- `dev` caught up with `main` (it was 65 commits behind), so both hold the same plugin again. Only docs, `.claude/` and the label workflow differed.
+- `README.md` rewritten for the public repository: what the plugin does, screenshots, install, development, contributing.
+- The seven listing screenshots taken again: the Inbox ones still said "Send to GitHub", which 0.6.0 changed to "Send as an issue". They come from a clean WordPress 7.2 now, without other plugins' menus.
+- Checked on that clean site with GitHub stubbed: opening the app makes no request to GitHub, visitors get nothing from the widget, feedback from an editor reaches the Inbox and goes out as an issue.
+
 ## 2026-12-16
 
 - WordPress.org's first review of 0.6.2 asked for three things, fixed in 0.6.3 on `wporg-review-fixes`. The readme's "nothing goes to a third party until you send an issue to GitHub" now holds for everything the plugin does: it talks to GitHub only, and the Inbox has a `nhrrobIssueReporter.inboxActions` filter for buttons from another plugin. `nhr_admin_parent_menu` is now `nhrrob_admin_parent_menu`, and `window.nhrUi` is now `window.nhrrobUi` so the same remark doesn't come back. `find-similar-issues` no longer saves a `repo` it is given, since it is marked read-only.

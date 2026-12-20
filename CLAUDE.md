@@ -2,11 +2,17 @@
 
 Slug `nhrrob-issue-reporter` · display name "NHR Issue Reporter" · menu label **Report Issue** (Tools → Report Issue; never "NHR" in the UI).
 
-Public repository, version 0.x. **WordPress.org status:** 0.6.2 submitted on 2026-12-13 and pended by the review of 2026-12-16 (prefix, read-only ability, readme). 0.6.3 answers it (`wporg-review-fixes`); upload its zip, built as described under "Releases", and reply on the review thread. `.ai/PRD.md` holds the scope, what is planned, what was left out on purpose, and what stays free: read it before proposing a feature. `.ai/DESIGN.md` and `docs/design/` hold the "Aurora" design: a design change updates both in the same pull request. `docs/DECISIONS.md` says why the tools, checks, dependencies and rules are the way they are, and what undoing each would take: read it before changing one. `docs/NOTES.md` has a section per working day, newest first.
+Public repository, version 0.x. **WordPress.org status:** approved in December 2026 at 0.6.3, the first version released there: https://wordpress.org/plugins/nhrrob-issue-reporter/. `.ai/PRD.md` holds the scope, what is planned, what was left out on purpose, and what stays free: read it before proposing a feature. `.ai/DESIGN.md` and `docs/design/` hold the "Aurora" design: a design change updates both in the same pull request. `docs/DECISIONS.md` says why the tools, checks, dependencies and rules are the way they are, and what undoing each would take: read it before changing one. `docs/NOTES.md` has a section per working day, newest first.
 
 **This repository is public.** Business documents (pricing, competitor research, positioning, plans) live in a private repository; never copy them into this repository, its issues or its pull requests.
 
 **Decision log rule:** a pull request that adds a tool, script, check, dependency or rule adds a row to `docs/DECISIONS.md` in the same pull request. One that reverses a decision strikes its row and adds a new one; it never deletes a row.
+
+## Issues
+
+- **Start from an issue labelled `help wanted`.** Robin adds that label after checking an issue: it is wanted and ready to build. An issue without it is still an idea, often one an AI tool suggested, and may change or be closed, so ask on the issue before starting. Every new issue without `help wanted` gets `needs-triage` on its own (`.github/workflows/triage.yml`).
+- **Issues close at release, not at the merge.** On the merge into `dev`, each issue the pull request closes ("Closes #N") stays open and gets `merged-to-dev` in place of `help wanted` and `needs-triage`, on its own (`.github/workflows/merged-to-dev.yml`). The release closes it.
+- **Reviews:** with the shared `review-pr` skill; this repo's branch, blockers and commands are under "Reviews" below. Robin merges.
 
 ## Rules that are specific to this plugin
 
@@ -116,12 +122,21 @@ The dev copy is in `~/Sites/nhrrob-dev/wp-content/plugins/`. To try the app with
 
 Releases are made by hand, as in Post Insights; nothing is tagged on a version change.
 
-1. On a branch: raise `Version` in the header (and the class constant), `Stable tag` and `package.json`'s `version`, and add a `= x.y.z =` section under `== Changelog ==` in `readme.txt`. Merge it into `main`.
-2. Tag `main` and push the tag: `git tag v<version> && git push origin v<version>`. The tag push runs `deploy-on-pushing-a-new-tag.yml`, which sends the version to WordPress.org with the `SVN_USERNAME` and `SVN_PASSWORD` secrets and, in a separate job, makes the GitHub release with that version's changelog from `readme.txt`; don't make one by hand. Until WordPress.org approves the plugin and the secrets are set, the deploy job fails; the tag and the GitHub release still work for the blog.
-3. To change only the readme or the listing's images, push to `trunk`. Bring `trunk` up to `main` after each release.
+1. On `dev`: raise `Version` in the header (and the class constant), `Stable tag` and `package.json`'s `version`, and add a `= x.y.z =` section under `== Changelog ==` in `readme.txt`. A pull request takes `dev` into `main`.
+2. Tag `main` and push the tag: `git tag v<version> && git push origin v<version>`. The tag push runs `deploy-on-pushing-a-new-tag.yml`, which sends the version to WordPress.org with the `SVN_USERNAME` and `SVN_PASSWORD` secrets and, in a separate job, makes the GitHub release with that version's changelog from `readme.txt`; don't make one by hand.
+3. To change only the readme or the listing's images, push to `trunk`. Bring `trunk` and `dev` up to `main` after each release.
 
 The blog (`nhrrob/nazmulrobin_blog`) requires the plugin by these tags with Composer, so a release reaches it in Dependabot's next pull request.
 
 The zip holds what `.distignore` leaves in, with the production autoloader: on an up-to-date `main`, `composer install --no-dev`, then `wp dist-archive . "<dir>" --force` (for WordPress.org, `<dir>` is `~/Work Zone/WordPress.org submissions`). It ships `admin/src` and `package.json` so the source of `admin/build` is in it. Unzip it and check it with `wp plugin check <dir>/nhrrob-issue-reporter --slug=nhrrob-issue-reporter`; before tagging, run `~/Sites/nhrrob-staging/bin/prerelease-check nhrrob-issue-reporter`. Nothing about business plans goes into a shipped file.
 
-The screenshots are taken on the dev site with sample data from a temporary mu-plugin (see "Trying it locally"), at 1440px wide, light, with the dark theme as the last one. The first is the widget on a sample page, sent by an editor; scroll to the top before a full-page capture, or wp-admin's fixed bars land mid-page.
+The screenshots are taken on a clean, throwaway WordPress with only this plugin and sample data, GitHub answered by a temporary mu-plugin (see "Trying it locally"), at 1440px wide, light, with the dark theme as the last one. The first is the widget on a sample page, sent by an editor; scroll to the top before a full-page capture, or wp-admin's fixed bars land mid-page.
+
+## Reviews
+
+A pull request is reviewed with the shared `review-pr` skill from the `nhrrob` Claude Code marketplace (`nhrrob/.github`, turned on in `.claude/settings.json`). Robin merges. What this repo adds:
+
+- **Branch:** pull requests go into `dev`. Merging into `dev` leaves the issue open until the release.
+- **Blockers:** sign-in, permissions and capability checks, nonces, REST routes, file actions, deleting data, secrets, and anything that runs on every request.
+- **Commands:** the lint, coding-standards and test commands in this file.
+- **A "no"** is recorded in `.ai/PRD.md`.
