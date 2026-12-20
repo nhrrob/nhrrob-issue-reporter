@@ -54,7 +54,7 @@ tests/             PHPUnit + WP_Mock
 .github/workflows/deploy-on-pushing-a-new-tag.yml  a new tag (v<version>) sends that version, with .wordpress-org/, to WordPress.org (10up deploy action); as in Post Insights
 .github/workflows/deploy-readme-asset-on-pushing-on-trunk.yml  a push to the `trunk` branch updates only readme.txt and .wordpress-org/ on WordPress.org; as in Post Insights
 .github/workflows/plugin-check.yml  WordPress.org's Plugin Check on the zip's files, on every pull request
-docs/wporg/        icon.html and banner.html, the sources of the WordPress.org icon and banners; render.mjs (Playwright) writes them to .wordpress-org/
+docs/wporg/        the WordPress.org images: icon.html, banner.html and frame.html; capture.mjs takes the screens on a sample site (sample/), render.mjs (Playwright) writes everything to .wordpress-org/
 .wordpress-org/    WordPress.org listing: icon, banners, screenshot-1 to 7 (captioned in readme.txt's == Screenshots ==), blueprints/blueprint.json (Playground); not shipped
 .github/ci/smoke.php        calls every GET route inside a real WordPress, fails on any PHP notice
 ```
@@ -130,7 +130,7 @@ The blog (`nhrrob/nazmulrobin_blog`) requires the plugin by these tags with Comp
 
 The zip holds what `.distignore` leaves in, with the production autoloader: on an up-to-date `main`, `composer install --no-dev`, then `wp dist-archive . "<dir>" --force` (for WordPress.org, `<dir>` is `~/Work Zone/WordPress.org submissions`). It ships `admin/src` and `package.json` so the source of `admin/build` is in it. Unzip it and check it with `wp plugin check <dir>/nhrrob-issue-reporter --slug=nhrrob-issue-reporter`; before tagging, run `~/Sites/nhrrob-staging/bin/prerelease-check nhrrob-issue-reporter`. Nothing about business plans goes into a shipped file.
 
-The screenshots are taken on a clean, throwaway WordPress with only this plugin and sample data, GitHub answered by a temporary mu-plugin (see "Trying it locally"), at 1440px wide, light, with the dark theme as the last one. The first is the widget on a sample page, sent by an editor; scroll to the top before a full-page capture, or wp-admin's fixed bars land mid-page.
+The screenshots show **the free plugin only, with no Pro add-on active**; `capture.mjs` stops when it finds one. All are 2560×1440: the screen in a browser frame with a headline. To make them again: a new throwaway WordPress with the admin `admin`/`admin`, `docs/wporg/sample/setup.sh <its folder> nhrrob-issue-reporter`, then `SITE=<its address> WP_PATH=<its folder> node docs/wporg/capture.mjs` and `node docs/wporg/render.mjs`. The headlines are in `render.mjs`, in the order of `== Screenshots ==`.
 
 ## Reviews
 

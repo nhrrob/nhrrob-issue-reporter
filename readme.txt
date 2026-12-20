@@ -126,12 +126,12 @@ In the plugin's `admin/src` folder. `admin/build` is made from it with `@wordpre
 
 == Screenshots ==
 
-1. The feedback widget: mark the screenshot with a box, an arrow, freehand, text or blur, and say what is wrong.
-2. The Inbox: the screenshot, the page, browser, window size and console errors, and sending it to GitHub with labels.
-3. New report: where it goes, what happened, screenshots and environment, with a live preview and possible duplicates.
+1. The feedback widget: mark the problem with a box, an arrow, freehand, text or blur, and say what is wrong.
+2. The Inbox: every piece of feedback with its screenshot, the page, the browser and the errors.
+3. New report: where it goes and what happened, with a live preview of the issue.
 4. Sent: every issue opened from this site, with filters, search and whether each is open or closed.
-5. Settings → GitHub: Connect GitHub with a code, or a token.
-6. Settings → Client widget: who sees the widget.
+5. Connect GitHub with a short code, or use a token.
+6. Client widget: choose which roles can send feedback.
 7. The dark theme.
 
 == Changelog ==

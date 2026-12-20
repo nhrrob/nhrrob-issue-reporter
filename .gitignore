@@ -34,3 +34,6 @@ composer.lock
 /vendor/phpcompatibility
 /vendor/dealerdirect
 /vendor/composer/autoload_files.php
+
+# Screens for the WordPress.org screenshots, made by docs/wporg/capture.mjs
+/docs/wporg/screens
