@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Screenshot frame</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}
+	.frame { position: relative; overflow: hidden; width: 1280px; height: 720px; background: #f3f4fb; color: #14162b; font-family: Inter, -apple-system, sans-serif; text-align: center; }
+	h1 { position: absolute; left: 60px; right: 60px; top: 42px; margin: 0; font-size: 46px; line-height: 1.15; font-weight: 800; letter-spacing: -.035em; }
+	p { position: absolute; left: 60px; right: 60px; top: 104px; margin: 0; font-size: 21px; line-height: 1.35; font-weight: 500; color: #555a78; }
+	.window { position: absolute; left: 100px; top: 166px; width: 1080px; height: 600px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(20,22,43,.06), 0 26px 60px rgba(40,36,120,.2); }
+	.bar { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; background: #e3e6f2; }
+	.bar i { width: 11px; height: 11px; border-radius: 50%; }
+	.bar span { flex: 1; margin-left: 12px; height: 24px; line-height: 24px; padding: 0 12px; border-radius: 6px; background: #fff; color: #555a78; font-size: 13px; text-align: left; }
+	img { display: block; width: 1080px; }
+</style></head>
+<body>
+<!-- render.mjs fills in the headline, the line, the address and the screen. -->
+<div class="frame">
+	<h1></h1>
+	<p></p>
+	<div class="window">
+		<div class="bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span></span></div>
+		<img alt="">
+	</div>
+</div>
+</body></html>
