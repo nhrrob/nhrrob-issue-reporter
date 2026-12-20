@@ -126,62 +126,60 @@ In the plugin's `admin/src` folder. `admin/build` is made from it with `@wordpre
 
 == Screenshots ==
 
-1. The feedback widget: mark the screenshot with a box, an arrow, freehand, text or blur, and say what is wrong.
-2. The Inbox: the screenshot, the page, browser, window size and console errors, and sending it to GitHub with labels.
-3. New report: where it goes, what happened, screenshots and environment, with a live preview and possible duplicates.
+1. The feedback widget: mark the problem with a box, an arrow, freehand, text or blur, and say what is wrong.
+2. The Inbox: every piece of feedback with its screenshot, the page, the browser and the errors.
+3. New report: where it goes and what happened, with a live preview of the issue.
 4. Sent: every issue opened from this site, with filters, search and whether each is open or closed.
-5. Settings → GitHub: Connect GitHub with a code, or a token.
-6. Settings → Client widget: who sees the widget.
+5. Connect GitHub with a short code, or use a token.
+6. Client widget: choose which roles can send feedback.
 7. The dark theme.
 
 == Changelog ==
 
-= 0.6.3 =
-* The filter that moves the screen under another menu is now `nhrrob_admin_parent_menu`, and the shared theme setting is read from `window.nhrrobUi`.
-* Developers: the `nhrrobIssueReporter.inboxActions` JavaScript filter adds buttons under a piece of feedback in the Inbox.
-* `find-similar-issues` only searches: a `repo` given to it is no longer saved in the settings.
-* Every class in the feedback widget's stylesheet now starts with `nhrrob-issue-reporter-`.
+= 0.6.3 - 20/12/2026 =
+* Added: NHR Issue Reporter is now on WordPress.org, so you can install and update it from your dashboard
+* Fixed: Searching for similar issues through an AI agent could change a saved repository
+* Developers: The filter that moves the screen under another menu is now `nhrrob_admin_parent_menu`, and the `nhrrobIssueReporter.inboxActions` filter adds buttons in the Inbox
 
-= 0.6.2 =
-* The readme links the GitHub repository and the Slack community.
+= 0.6.2 - 12/12/2026 =
+* Improved: The plugin page links to the GitHub repository and the Slack community, where you can ask for help
 
-= 0.6.1 =
-* The settings screen can take a shared look (colours, corners, font) and a fixed light or dark theme from another NHR plugin, and keeps its own look when none is set. Developers: a filter moves the screen under another menu.
+= 0.6.1 - 25/11/2026 =
+* Added: The screen can share its colours and its light or dark theme with other NHR plugins
 
-= 0.6.0 =
-* Better: the Connect GitHub screen and the FAQ say what GitHub's approval page shows, so it can be told apart from a copy.
-* Developers: the nhrrob_issue_reporter_can_send, nhrrob_issue_reporter_feedback_row, nhrrob_issue_reporter_targets and nhrrob_issue_reporter_issue_state filters. A plugin or theme can be routed to another tracker; it then needs no GitHub repository or token, and is never sent to GitHub.
-* Better: the Inbox says "Send as an issue", since an issue may go somewhere other than GitHub.
+= 0.6.0 - 23/11/2026 =
+* Improved: Connect GitHub shows what GitHub's approval page looks like, so you can tell the real one from a copy
+* Improved: The Inbox button now reads "Send as an issue"
+* Developers: New filters let other plugins send reports to a tracker other than GitHub
 
-= 0.5.0 =
-* New: the feedback widget. A "Report an issue" item in the admin bar on the site and in the dashboard, and a floating Feedback button on the site, for the roles you choose.
-* New: screenshot markup with box, arrow, freehand, text and blur; the page, browser, window size and console errors captured, each of which the reviewer can switch off.
-* New: the Inbox. Feedback waits in WordPress; set the kind and severity, send it to GitHub with labels, mark it done or delete it.
-* New: Connect GitHub with a code on github.com, and a link that opens GitHub's token form filled in.
-* New: get-state takes state and search; report-issue takes labels; a plugin without a repository can be given one with repo, which is checked and saved.
-* Better: when a plugin has no repository, the error says how to set one.
-* New hooks for developers: nhrrob_issue_reporter_pre_send, nhrrob_issue_reporter_sent, nhrrob_issue_reporter_feedback_created, nhrrob_issue_reporter_state, nhrrob_issue_reporter_enqueue, nhrrob_issue_reporter_client_id, and the nhrrobIssueReporter.app JavaScript filter.
+= 0.5.0 - 23/11/2026 =
+* Added: A "Report an issue" button for the people you choose, in the admin bar and on your site
+* Added: Mark the screenshot with a box, arrow, drawing or text, and blur anything private
+* Added: The page, browser, window size and browser errors come with each report, and the reporter can switch any of them off
+* Added: An Inbox in your dashboard, where feedback waits until you send it to GitHub, mark it done or delete it
+* Added: Connect GitHub by entering a short code, without creating a token by hand
+* Improved: When a plugin has no repository set, the message tells you how to set one
 
-= 0.4.1 =
-* The site's name is shown under Report Issue in the sidebar.
+= 0.4.1 - 23/11/2026 =
+* Improved: The sidebar shows your site's name
 
-= 0.4.0 =
-* New design, light and dark: a sidebar with the sections and the GitHub connection, numbered steps in the form, cards and filters.
-* Report: a searchable picker for the plugin, theme or repository; Markdown buttons; drop, paste or browse screenshots; each environment line has its own switch, or edit it all as text; a live preview of the issue; Ctrl or Cmd + Enter sends.
-* The typed report is kept as a draft in the browser until it is sent or cleared.
-* Sent: totals, filters by state and plugin, search by title or issue number, sorting. The filters are kept in the page address.
-* Settings: a GitHub tab with the setup steps, and a Repositories tab with search and filters (has a repository, not set, set here).
+= 0.4.0 - 23/11/2026 =
+* Added: A new design with light and dark themes
+* Added: A live preview of the issue while you write it
+* Added: Drop, paste or browse for screenshots
+* Added: Your report is kept as a draft in your browser until you send or clear it
+* Added: Filters, search and totals for the reports you have sent
+* Improved: Choose exactly which details about your site go into a report
 
-= 0.3.0 =
-* Report to themes, must-use plugins and other repositories saved in Settings; a new repository is checked when it is saved.
-* Comment on an existing issue: from a similar issue in the form, from the Sent tab, and with the comment-on-issue ability.
-* Screenshots: pick or paste images into the form. They are added to the Media Library and linked, after you agree that the link shows the site's address.
-* Sent tab: filter by plugin, with a count per plugin and open and closed totals. get-state takes an optional repo.
-* Fix: text in angle brackets, such as code, was removed from a report.
-* Fix: similar issues were only found when every word of the title matched.
+= 0.3.0 - 11/11/2026 =
+* Added: Report issues to themes and other repositories, not only plugins
+* Added: Comment on an existing issue instead of opening a duplicate
+* Added: Add screenshots to a report
+* Fixed: Text in angle brackets, such as code, disappeared from a report
+* Fixed: Similar issues were only found when every word of the title matched
 
-= 0.2.0 =
-* Abilities for AI agents and MCP clients: get-state, find-similar-issues and report-issue.
+= 0.2.0 - 01/11/2026 =
+* Added: AI agents can find and report issues for you (WordPress 6.9 and later)
 
-= 0.1.0 =
-* First version: the report form, repository detection and settings, the similar-issue check and the list of sent reports.
+= 0.1.0 - 11/10/2026 =
+* Added: First version, with the report form, a check for similar issues and a list of the reports you have sent
