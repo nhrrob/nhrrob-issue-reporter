@@ -9,6 +9,7 @@ What was done and what is left open, one section per day, newest first.
 - `README.md` rewritten for the public repository: what the plugin does, screenshots, install, development, contributing.
 - The seven listing screenshots taken again: the Inbox ones still said "Send to GitHub", which 0.6.0 changed to "Send as an issue". They come from a clean WordPress 7.2 now, without other plugins' menus.
 - Checked on that clean site with GitHub stubbed: opening the app makes no request to GitHub, visitors get nothing from the widget, feedback from an editor reaches the Inbox and goes out as an issue.
+- The whole changelog rewritten in the new shared format, with release dates from git. Same facts, plainer words.
 
 ## 2026-12-16
 
