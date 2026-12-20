@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: NHR Issue Reporter
+ * Plugin Name: NHR Issue Reporter – Client Feedback & Bug Reports
  * Plugin URI: https://github.com/nhrrob/nhrrob-issue-reporter
- * Description: Report an issue with a plugin to its GitHub repository, without leaving the dashboard.
+ * Description: Client feedback and bug reports for WordPress: a Report button with screenshot markup, an Inbox, and issues sent to GitHub.
  * Author: Nazmul Hasan Robin
  * Author URI: https://profiles.wordpress.org/nhrrob/
- * Version: 0.1.0
+ * Version: 0.6.3
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Text Domain: nhrrob-issue-reporter
@@ -31,7 +31,7 @@ final class NHRRob_Issue_Reporter {
 	 *
 	 * @var string
 	 */
-	const VERSION = '0.1.0';
+	const VERSION = '0.6.3';
 
 	/**
 	 * Class constructor
@@ -60,14 +60,22 @@ final class NHRRob_Issue_Reporter {
 	}
 
 	/**
-	 * Initialize the plugin. Everything it does happens in the dashboard, or
-	 * in a REST request the dashboard app makes.
+	 * Initialize the plugin. Everything it does happens in the dashboard, in
+	 * a REST request the dashboard app or the feedback widget makes, or when
+	 * an ability is run. On the site's pages only the widget loads, and only
+	 * for the people it is switched on for.
 	 *
 	 * @return void
 	 */
 	public function init_plugin(): void {
 		add_filter( 'extra_plugin_headers', [ \NHRRob\IssueReporter\Repos::class, 'headers' ] );
+		add_filter( 'extra_theme_headers', [ \NHRRob\IssueReporter\Repos::class, 'theme_headers' ] );
 		( new \NHRRob\IssueReporter\Rest() )->init();
+		( new \NHRRob\IssueReporter\Connect() )->init();
+		( new \NHRRob\IssueReporter\Abilities() )->init();
+		( new \NHRRob\IssueReporter\Feedback\Store() )->init();
+		( new \NHRRob\IssueReporter\Feedback\Routes() )->init();
+		( new \NHRRob\IssueReporter\Feedback\Widget() )->init();
 
 		if ( is_admin() ) {
 			( new \NHRRob\IssueReporter\Admin() )->init();

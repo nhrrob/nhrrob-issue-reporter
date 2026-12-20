@@ -47,7 +47,17 @@ class Admin {
 	public function menu() {
 		/** This filter is documented in includes/Settings.php */
 		$capability = (string) apply_filters( 'nhrrob_issue_reporter_capability', 'activate_plugins' );
-		$this->hook = add_management_page( __( 'Report Issue', 'nhrrob-issue-reporter' ), __( 'Report Issue', 'nhrrob-issue-reporter' ), $capability, self::SLUG, [ $this, 'render' ] );
+		/**
+		 * Filters the menu this screen sits under: '' keeps it where it is, a
+		 * parent menu's slug moves it there (one menu for several plugins).
+		 *
+		 * @param string $parent Parent menu slug, or ''.
+		 */
+		$parent = (string) apply_filters( 'nhrrob_admin_parent_menu', '' );
+
+		$this->hook = '' === $parent
+			? add_management_page( __( 'Report Issue', 'nhrrob-issue-reporter' ), __( 'Report Issue', 'nhrrob-issue-reporter' ), $capability, self::SLUG, [ $this, 'render' ] )
+			: add_submenu_page( $parent, __( 'Report Issue', 'nhrrob-issue-reporter' ), __( 'Report Issue', 'nhrrob-issue-reporter' ), $capability, self::SLUG, [ $this, 'render' ] );
 	}
 
 	/**
@@ -124,6 +134,8 @@ class Admin {
 				'restRoot'   => esc_url_raw( rest_url() ),
 				'nonce'      => wp_create_nonce( 'wp_rest' ),
 				'pluginName' => __( 'Report Issue', 'nhrrob-issue-reporter' ),
+				// Shown under the app's name; React escapes it.
+				'siteName'   => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 				'version'    => NHRROB_ISSUE_REPORTER_VERSION,
 				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- preselects a plugin in the form; changes nothing.
 				'plugin'     => isset( $_GET['plugin'] ) ? sanitize_text_field( wp_unslash( $_GET['plugin'] ) ) : '',
@@ -135,5 +147,14 @@ class Admin {
 			wp_enqueue_style( $handle, $url . '/style-index.css', [], (string) filemtime( $dir . '/style-index.css' ) );
 			wp_style_add_data( $handle, 'rtl', 'replace' );
 		}
+
+		/**
+		 * After the app's script was enqueued. Another plugin enqueues its own
+		 * script here, depending on this handle, and adds screens through the
+		 * `nhrrobIssueReporter.app` JavaScript filter.
+		 *
+		 * @param string $handle The app's script handle.
+		 */
+		do_action( 'nhrrob_issue_reporter_enqueue', $handle );
 	}
 }
